@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b2qkyacqpwma1"]
+
+[ext_resource type="Script" uid="uid://b1mhiyx24b4v1" path="res://scripts/skills_view.gd" id="1_1k5cu"]
+[ext_resource type="PackedScene" uid="uid://cdwjpk7avfaen" path="res://scenes/skill_button.tscn" id="2_1k5cu"]
+
+[node name="SkillsView" type="HBoxContainer" unique_id=100076323]
+script = ExtResource("1_1k5cu")
+
+[node name="SkillButton" parent="." unique_id=547312895 instance=ExtResource("2_1k5cu")]
+layout_mode = 2
+tooltip_text = "Deals 2 damage"
+
+[node name="SkillButton2" parent="." unique_id=1123232976 instance=ExtResource("2_1k5cu")]
+layout_mode = 2
+
+[node name="SkillButton3" parent="." unique_id=1898344890 instance=ExtResource("2_1k5cu")]
+layout_mode = 2
+
+[node name="SkillButton4" parent="." unique_id=137373959 instance=ExtResource("2_1k5cu")]
+layout_mode = 2

@@ -1,0 +1,37 @@
+Classes:
+
+Model:
+    CombatSequence
+
+    Skill - name, description, effect
+
+    Stat
+    Health - extends Stat
+    Attack - extends Stat
+    Defense - extends Stat
+    Magic - extends Stat
+    Effect
+
+    Entity - abstract
+    Player - extends Entity
+    Enemy - extends Entity
+
+    BattleState {
+        player: statsBase
+        enemy: moves, statsBase, 
+    }
+
+View:
+    CombatView
+    MapView
+    SkillPanel
+    SkillView
+    EntityView
+    EffectView
+    StatView
+    
+
+Controller:
+    EventBus - global
+    ServerRequest - global
+    
