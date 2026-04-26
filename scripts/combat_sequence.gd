@@ -13,32 +13,42 @@ func _init(p: Player, e: Enemy) -> void:
 func _ready() -> void:
 	player.reset_for_combat()
 	enemy.reset_for_combat()
-	EventBus.player_skill_pressed.connect(_on_player_skill)
 	CombatLog.combat_start(player, enemy)
 	EventBus.stats_changed.emit()
+	_run()
 
-func _on_player_skill(skill: Skill) -> void:
-	if combat_over:
-		CombatLog.ignored("combat already over")
-		return
-
-	turn += 1
-	_cast(player, enemy, skill, "player", "enemy")
-	if _check_deaths():
-		return
-
-	var enemy_skill := enemy.next_move()
-	if enemy_skill != null:
-		_cast(enemy, player, enemy_skill, "enemy", "player")
+func _run() -> void:
+	while not combat_over:
+		player_turn()
+		var p_skill: Skill = await EventBus.player_skill_pressed
+		_cast_player(p_skill)
 		if _check_deaths():
-			return
+			break
 
-	_tick(player, "player")
-	_tick(enemy, "enemy")
+		var e_skill: Skill = enemy_turn()
+		if e_skill != null:
+			_cast_enemy(e_skill)
+			if _check_deaths():
+				break
 
-	CombatLog.turn_end(turn, player, enemy)
-	EventBus.stats_changed.emit()
-	EventBus.turn_ended.emit()
+		_tick(player, "player")
+		_tick(enemy, "enemy")
+
+		CombatLog.turn_end(turn, player, enemy)
+		EventBus.stats_changed.emit()
+		EventBus.turn_ended.emit()
+
+func player_turn() -> void:
+	turn += 1
+
+func enemy_turn() -> Skill:
+	return enemy.next_move()
+
+func _cast_player(skill: Skill) -> void:
+	_cast(player, enemy, skill, "player", "enemy")
+
+func _cast_enemy(skill: Skill) -> void:
+	_cast(enemy, player, skill, "enemy", "player")
 
 func _cast(source: Entity, target: Entity, skill: Skill,
 		source_name: String, target_name: String) -> void:

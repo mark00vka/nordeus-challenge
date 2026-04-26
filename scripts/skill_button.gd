@@ -10,6 +10,8 @@ var skill : Skill :
 		tooltip_text = ""
 		for e in skill.effects:
 			tooltip_text += get_description(e)
+			
+		%Label.text = skill.name
 
 func get_description(e : Skill.SkillEffect) -> String:
 	var target : String = "self" if e.target == Skill.Target.SELF else "enemy"

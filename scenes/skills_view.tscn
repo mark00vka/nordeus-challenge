@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cdwjpk7avfaen" path="res://scenes/skill_button.tscn" id="2_1k5cu"]
 
 [node name="SkillsView" type="HBoxContainer" unique_id=100076323]
+theme_override_constants/separation = 24
 script = ExtResource("1_1k5cu")
 
 [node name="SkillButton" parent="." unique_id=547312895 instance=ExtResource("2_1k5cu")]

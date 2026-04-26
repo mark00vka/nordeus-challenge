@@ -16,6 +16,7 @@ offset_top = -81.0
 offset_right = 235.0
 offset_bottom = -17.0
 grow_vertical = 0
+theme_override_constants/separation = 24
 script = ExtResource("5_script")
 
 [node name="Health" type="TextureRect" parent="." unique_id=1846874928]
@@ -41,6 +42,32 @@ text = "2"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ColorRect2" type="ColorRect" parent="Health" unique_id=589046964]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.140625
+anchor_top = -0.140625
+anchor_right = 1.140625
+anchor_bottom = 1.140625
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Health" unique_id=1256746049]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5, 0.4505, 0.365, 1)
+
 [node name="Attack" type="TextureRect" parent="." unique_id=1762616045]
 layout_mode = 2
 texture = ExtResource("1_f3vng")
@@ -63,6 +90,32 @@ theme_override_font_sizes/font_size = 28
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ColorRect2" type="ColorRect" parent="Attack" unique_id=1676688408]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.140625
+anchor_top = -0.140625
+anchor_right = 1.140625
+anchor_bottom = 1.140625
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Attack" unique_id=1050121865]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5, 0.4505, 0.365, 1)
 
 [node name="Defense" type="TextureRect" parent="." unique_id=1147021971]
 layout_mode = 2
@@ -87,6 +140,32 @@ text = "3"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ColorRect2" type="ColorRect" parent="Defense" unique_id=938400513]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.140625
+anchor_top = -0.140625
+anchor_right = 1.140625
+anchor_bottom = 1.140625
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Defense" unique_id=2143681067]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5, 0.4505, 0.365, 1)
+
 [node name="Magic" type="TextureRect" parent="." unique_id=256637607]
 layout_mode = 2
 texture = ExtResource("4_6v77t")
@@ -109,3 +188,29 @@ theme_override_font_sizes/font_size = 28
 text = "5"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ColorRect2" type="ColorRect" parent="Magic" unique_id=671531837]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.140625
+anchor_top = -0.140625
+anchor_right = 1.140625
+anchor_bottom = 1.140625
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Magic" unique_id=2002245370]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5, 0.4505, 0.365, 1)
