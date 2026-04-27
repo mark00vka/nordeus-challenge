@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cy6tm55f4atvy"]
 
 [ext_resource type="Texture2D" uid="uid://bokwmlslpr36q" path="res://assets/64x64/fc593.png" id="1_f3vng"]
-[ext_resource type="Texture2D" uid="uid://cn7ugdk8et6sg" path="res://assets/16x16/fa595.png" id="2_155bh"]
+[ext_resource type="PackedScene" uid="uid://co0pxihw7fojp" path="res://scenes/stat_panel.tscn" id="2_155bh"]
 [ext_resource type="Texture2D" uid="uid://dxqjci6x3dk1" path="res://assets/16x16/fa597.png" id="3_wxr1b"]
 [ext_resource type="Texture2D" uid="uid://c0b57paabmggo" path="res://assets/16x16/fa594.png" id="4_6v77t"]
 [ext_resource type="Script" uid="uid://c75up6nj6vpb8" path="res://scripts/stat_view.gd" id="5_script"]
@@ -19,198 +19,17 @@ grow_vertical = 0
 theme_override_constants/separation = 24
 script = ExtResource("5_script")
 
-[node name="Health" type="TextureRect" parent="." unique_id=1846874928]
+[node name="Health" parent="." unique_id=700857510 instance=ExtResource("2_155bh")]
 layout_mode = 2
-texture = ExtResource("2_155bh")
-expand_mode = 3
-stretch_mode = 5
 
-[node name="Label" type="Label" parent="Health" unique_id=1006853564]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -32.0
-offset_top = -35.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 28
-text = "2"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ColorRect2" type="ColorRect" parent="Health" unique_id=589046964]
-z_index = -1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.140625
-anchor_top = -0.140625
-anchor_right = 1.140625
-anchor_bottom = 1.140625
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="ColorRect" type="ColorRect" parent="Health" unique_id=1256746049]
-z_index = -1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.5, 0.4505, 0.365, 1)
-
-[node name="Attack" type="TextureRect" parent="." unique_id=1762616045]
+[node name="Attack" parent="." unique_id=791123208 instance=ExtResource("2_155bh")]
 layout_mode = 2
 texture = ExtResource("1_f3vng")
-expand_mode = 3
-stretch_mode = 5
 
-[node name="Label" type="Label" parent="Attack" unique_id=2023725386]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -34.0
-offset_top = -35.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 28
-text = "1"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ColorRect2" type="ColorRect" parent="Attack" unique_id=1676688408]
-z_index = -1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.140625
-anchor_top = -0.140625
-anchor_right = 1.140625
-anchor_bottom = 1.140625
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="ColorRect" type="ColorRect" parent="Attack" unique_id=1050121865]
-z_index = -1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.5, 0.4505, 0.365, 1)
-
-[node name="Defense" type="TextureRect" parent="." unique_id=1147021971]
+[node name="Defense" parent="." unique_id=1289091517 instance=ExtResource("2_155bh")]
 layout_mode = 2
 texture = ExtResource("3_wxr1b")
-expand_mode = 3
-stretch_mode = 5
 
-[node name="Label" type="Label" parent="Defense" unique_id=1189123832]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -32.0
-offset_top = -35.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 28
-text = "3"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ColorRect2" type="ColorRect" parent="Defense" unique_id=938400513]
-z_index = -1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.140625
-anchor_top = -0.140625
-anchor_right = 1.140625
-anchor_bottom = 1.140625
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="ColorRect" type="ColorRect" parent="Defense" unique_id=2143681067]
-z_index = -1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.5, 0.4505, 0.365, 1)
-
-[node name="Magic" type="TextureRect" parent="." unique_id=256637607]
+[node name="Magic" parent="." unique_id=1623789566 instance=ExtResource("2_155bh")]
 layout_mode = 2
 texture = ExtResource("4_6v77t")
-expand_mode = 3
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Magic" unique_id=1659728997]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -32.0
-offset_top = -35.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 28
-text = "5"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ColorRect2" type="ColorRect" parent="Magic" unique_id=671531837]
-z_index = -1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.140625
-anchor_top = -0.140625
-anchor_right = 1.140625
-anchor_bottom = 1.140625
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="ColorRect" type="ColorRect" parent="Magic" unique_id=2002245370]
-z_index = -1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.5, 0.4505, 0.365, 1)

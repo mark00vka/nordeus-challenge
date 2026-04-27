@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://ckd4j2eejsbkt" path="res://scripts/combat_view.gd" id="1_tnpne"]
 [ext_resource type="Texture2D" uid="uid://5cc75l2pjtga" path="res://assets/atlas_texture.tres" id="1_u27ui"]
-[ext_resource type="Texture2D" uid="uid://c2vjkl40lkohe" path="res://32rogues/monsters.png" id="2_4jgb5"]
 [ext_resource type="PackedScene" uid="uid://cy6tm55f4atvy" path="res://scenes/stat_view.tscn" id="2_j6rd3"]
 [ext_resource type="Script" uid="uid://d2w1b02cyg8hw" path="res://scripts/player.gd" id="3_3i4nd"]
+[ext_resource type="Texture2D" uid="uid://c2vjkl40lkohe" path="res://assets/32rogues/monsters.png" id="4_3i4nd"]
 [ext_resource type="Script" uid="uid://dm21g762p82pk" path="res://scripts/enemy.gd" id="4_enemy"]
 [ext_resource type="PackedScene" uid="uid://b2qkyacqpwma1" path="res://scenes/skills_view.tscn" id="6_tnpne"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j6rd3"]
-atlas = ExtResource("2_4jgb5")
+atlas = ExtResource("4_3i4nd")
 region = Rect2(128, 160, 32, 32)
 
 [node name="CombatView" type="Node2D" unique_id=1396633213 node_paths=PackedStringArray("player", "enemy", "player_skills_view", "enemy_skills_view")]

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://co0pxihw7fojp"]
+
+[ext_resource type="Texture2D" uid="uid://cn7ugdk8et6sg" path="res://assets/16x16/fa595.png" id="1_8j1we"]
+[ext_resource type="Script" uid="uid://8hsiw44aco81" path="res://scripts/stat_panel.gd" id="2_moh1j"]
+
+[node name="StatPanel" type="TextureRect" unique_id=700857510]
+custom_minimum_size = Vector2(64, 64)
+texture = ExtResource("1_8j1we")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("2_moh1j")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=2120131829]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -35.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BorderRect" type="ColorRect" parent="." unique_id=1374608423]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.140625
+anchor_top = -0.140625
+anchor_right = 1.140625
+anchor_bottom = 1.140625
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BackgroundRect" type="ColorRect" parent="." unique_id=1964773345]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5, 0.4505, 0.365, 1)
+
+[node name="BlinkRect" type="ColorRect" parent="." unique_id=1106509816]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.50980395)
