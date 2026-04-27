@@ -15,17 +15,17 @@ var skill : Skill :
 
 func get_description(e : Skill.SkillEffect) -> String:
 	var target : String = "self" if e.target == Skill.Target.SELF else "enemy"
-	var value = e.effect.value
-	var stat = e.effect.stat_affected
+	var value = e.effect.base_value
+	var stat = e.effect.affected_stat
 	var line : String
 	var s : String
 	
 	match stat:
 		Effect.Stat.HEALTH:
 			if value < 0:
-				line = "Deals " + str(-e.effect.value) + " damage to " + target
+				line = "Deals " + str(-value) + " damage to " + target
 			else:
-				line = "Heals " + target + " for " + str(e.effect.value) + " health"
+				line = "Heals " + target + " for " + str(value) + " health"
 		_:
 			match stat:
 				Effect.Stat.ATTACK: s = "attack"
@@ -33,9 +33,9 @@ func get_description(e : Skill.SkillEffect) -> String:
 				Effect.Stat.MAGIC: s = "magic"
 				
 			if value < 0:
-				line = "Decreases " + target + " " + s + " by " + str(-e.effect.value)
+				line = "Decreases " + target + " " + s + " by " + str(-value)
 			else:
-				line = "Increases " + target + " " + s + " by " + str(e.effect.value)
+				line = "Increases " + target + " " + s + " by " + str(value)
 			
 	var sc := e.effect.scale
 	match sc:
@@ -45,7 +45,7 @@ func get_description(e : Skill.SkillEffect) -> String:
 		Effect.Stat.MAGIC: s = "magic"
 		_: return line
 		
-	line += "\nScaled by " + s
+	line += "\nScaled by " + s + "\n"
 	return line
 
 func _on_pressed() -> void:

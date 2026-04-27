@@ -1,5 +1,6 @@
+@abstract
 class_name Entity
-extends Node
+extends Sprite2D
 
 var health : Health
 var attack : Attack
@@ -20,46 +21,38 @@ func init_stats(h: int, a: int, d: int, m: int) -> void:
 	reset_for_combat()
 
 func reset_for_combat() -> void:
-	health.effected_value = health.base_value
-	attack.effected_value = attack.base_value
-	defense.effected_value = defense.base_value
-	magic.effected_value = magic.base_value
+	health.effective_value = health.base_value
+	attack.effective_value = attack.base_value
+	defense.effective_value = defense.base_value
+	magic.effective_value = magic.base_value
 	effects.clear()
 
 func apply_effect(e: Effect) -> void:
-	var amount := e.compute_amount(e.source)
-	if e.stat_affected == Effect.Stat.HEALTH:
-		health.effected_value = clampi(
-			health.effected_value + amount, 0, health.base_value)
-		return
-	if e.turns_left > 0:
-		effects.append(e)
-		recompute_buffed_stats()
-	else:
-		var stat := _get_stat(e.stat_affected)
-		if stat != null:
-			stat.base_value += amount
-			stat.effected_value += amount
+	e.apply(self)
+	effects.append(e)
 
 func recompute_buffed_stats() -> void:
-	attack.effected_value = attack.base_value
-	defense.effected_value = defense.base_value
-	magic.effected_value = magic.base_value
+	attack.effective_value = attack.base_value
+	defense.effective_value = defense.base_value
+	magic.effective_value = magic.base_value
 	for e in effects:
-		var stat := _get_stat(e.stat_affected)
-		if stat != null:
-			stat.effected_value += e.compute_amount(e.source)
+		e.apply(self)
 
 func tick_effects() -> void:
 	var remaining : Array[Effect] = []
 	for e in effects:
+		if e.turns_left < 0:
+			remaining.append(e)
+			continue
+			
 		e.turns_left -= 1
 		if e.turns_left > 0:
 			remaining.append(e)
+		else:
+			e.remove()
 	effects = remaining
-	recompute_buffed_stats()
 
-func _get_stat(s: Effect.Stat) -> Stat:
+func get_stat(s: Effect.Stat) -> Stat:
 	match s:
 		Effect.Stat.HEALTH: return health
 		Effect.Stat.ATTACK: return attack

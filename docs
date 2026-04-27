@@ -1,20 +1,29 @@
 Classes:
 
 Model:
-    CombatSequence
+    Database - skills: Dictionary, enemies: Dictionary
+
+    CombatSequence {
+        _run: while {
+            player_turn()
+            enemy_turn()
+            tick()
+        }
+    }
 
     Skill - name, description, effect
 
-    Stat
+    Stat - base_value, effective_value
     Health - extends Stat
     Attack - extends Stat
     Defense - extends Stat
     Magic - extends Stat
-    Effect
+    Effect - effective_stat, value, source, scale_stat, turns_left, 
+           - apply(entity), tick(), remove()
 
-    Entity - abstract
+    Entity - abstract - stats, effects, 
     Player - extends Entity
-    Enemy - extends Entity
+    Enemy - extends Entity - get_next_move()
 
     BattleState {
         player: statsBase
@@ -22,7 +31,7 @@ Model:
     }
 
 View:
-    CombatView
+    CombatView - set SkillViews, Entities, and StatViews
     MapView
     SkillPanel
     SkillView

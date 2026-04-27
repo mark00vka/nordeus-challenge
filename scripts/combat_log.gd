@@ -19,8 +19,8 @@ static func _tgt(actor: String, recipient: String) -> String:
 
 static func _stats(e: Entity) -> String:
 	return "HP %d/%d ATK %d DEF %d MAG %d" % [
-		e.health.effected_value, e.health.base_value,
-		e.attack.effected_value, e.defense.effected_value, e.magic.effected_value,
+		e.health.effective_value, e.health.base_value,
+		e.attack.effective_value, e.defense.effective_value, e.magic.effective_value,
 	]
 
 static func _stat_on(e: Entity, s: Effect.Stat) -> Stat:
@@ -39,7 +39,7 @@ static func _skill_key(skill: Skill) -> String:
 
 static func read_stat(entity: Entity, stat_enum: Effect.Stat) -> int:
 	var s := _stat_on(entity, stat_enum)
-	return s.effected_value if s != null else 0
+	return s.effective_value if s != null else 0
 
 static func combat_start(player: Entity, enemy: Entity) -> void:
 	print("=== Combat start: Player (%s) vs Enemy (%s) ===" % [_stats(player), _stats(enemy)])
@@ -59,11 +59,11 @@ static func effect_applied(turn: int, actor: String,
 		recipient_entity: Entity, recipient_name: String,
 		eff: Effect, before: int) -> void:
 
-	var after := read_stat(recipient_entity, eff.stat_affected)
-	var amount := eff.compute_amount(eff.source)
-	var stat_label := _stat_name(eff.stat_affected)
+	var after := read_stat(recipient_entity, eff.affected_stat)
+	var amount := eff.effective_value
+	var stat_label := _stat_name(eff.affected_stat)
 
-	if eff.stat_affected == Effect.Stat.HEALTH:
+	if eff.affected_stat == Effect.Stat.HEALTH:
 		if amount < 0:
 			_damage(turn, actor, recipient_name, -amount, before, after)
 		elif amount > 0:
@@ -96,9 +96,9 @@ static func _buff(turn: int, actor: String, recipient: String, stat: String,
 		sign, amount, stat, duration, stat, before, after])
 
 static func buff_expired(turn: int, owner: String, eff: Effect) -> void:
-	var sign : String = "+" if eff.value >= 0 else ""
+	var sign : String = "+" if eff.effective_value >= 0 else ""
 	print("[Turn %d]   → %s's %s%d %s wore off" % [
-		turn, _cap(owner), sign, eff.value, _stat_name(eff.stat_affected)])
+		turn, _cap(owner), sign, eff.effective_value, _stat_name(eff.affected_stat)])
 
 static func death(turn: int, entity: String) -> void:
 	print("[Turn %d] *** %s died ***" % [turn, _cap(entity)])

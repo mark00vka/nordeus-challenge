@@ -60,7 +60,7 @@ func _cast(source: Entity, target: Entity, skill: Skill,
 		var eff := se.effect.duplicate()
 		
 		eff.source = source
-		var before := CombatLog.read_stat(recipient, eff.stat_affected)
+		var before := CombatLog.read_stat(recipient, eff.affected_stat)
 		recipient.apply_effect(eff)
 		CombatLog.effect_applied(turn, source_name, recipient, recipient_name, eff, before)
 		
@@ -73,14 +73,14 @@ func _tick(entity: Entity, entity_name: String) -> void:
 	entity.tick_effects()
 
 func _check_deaths() -> bool:
-	if player.health.effected_value <= 0:
+	if player.health.effective_value <= 0:
 		combat_over = true
 		CombatLog.death(turn, "player")
 		EventBus.stats_changed.emit()
 		EventBus.player_died.emit()
 		return true
 		
-	if enemy.health.effected_value <= 0:
+	if enemy.health.effective_value <= 0:
 		combat_over = true
 		CombatLog.death(turn, "enemy")
 		EventBus.stats_changed.emit()
