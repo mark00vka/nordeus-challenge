@@ -27,7 +27,7 @@ func get_description(e : Skill.SkillEffect) -> String:
 			if value < 0:
 				line = "Deals " + str(-value) + " damage to " + target + "\n"
 			else:
-				line = "Heals " + target + " for " + str(value) + " health\n"
+				line = "Heals " + target + " for " + str(value) + " HP\n"
 		_:
 			match stat:
 				Effect.Stat.ATTACK: s = "attack"
@@ -39,10 +39,13 @@ func get_description(e : Skill.SkillEffect) -> String:
 			else:
 				line = "Increases " + target + " " + s + " by " + str(value) + " \n"
 			
+	if e.effect.turns_left > 0:
+		line += "Lasts for %d turns\n" % e.effect.turns_left
+		
 	var sc := e.effect.scale
 	match sc:
 		Effect.Stat.ATTACK: s = "attack"
-		Effect.Stat.HEALTH: s = "health"
+		Effect.Stat.HEALTH: s = "HP"
 		Effect.Stat.DEFENSE: s = "defense"
 		Effect.Stat.MAGIC: s = "magic"
 		_: return line
@@ -62,7 +65,7 @@ func get_description_alt(e : Skill.SkillEffect) -> String:
 	var sc := e.effect.scale
 	match sc:
 		Effect.Stat.ATTACK: scale_stat = " + attack"
-		Effect.Stat.HEALTH: scale_stat = " + health"
+		Effect.Stat.HEALTH: scale_stat = " + HP"
 		Effect.Stat.DEFENSE: scale_stat = " + defense"
 		Effect.Stat.MAGIC: scale_stat = " + magic"
 		_: scale_stat = ""

@@ -52,4 +52,7 @@ func _compute_effective_value() -> void:
 		effective_value += sgn * (source.get_stat(scale).effective_value - BASE_STAT) * STAT_SCALE
 		if scale == Stat.ATTACK:
 			effective_value -= sgn * (target.get_stat(Stat.DEFENSE).effective_value - BASE_STAT) * STAT_SCALE
+			
+	if sgn > 0: effective_value = max(0, effective_value)
+	else: effective_value = min(0, effective_value)
 	

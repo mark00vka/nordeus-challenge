@@ -10,23 +10,10 @@ const MAGIC_DOWN = preload("uid://qkoj8k8l8yja")
 const HEALTH_DOWN = preload("uid://dkofa0208w65g")
 const DEFENSE_DOWN = preload("uid://bmxxuudo5n87i")
 
-@export var stat_type : Effect.Stat
-
 @onready var blink_rect: ColorRect = $BlinkRect
 @onready var label: Label = $Label
 
-var amount: int = 0
 var blink_tween : Tween
-
-func change_amount(new_amount: int) -> void:
-	if new_amount > amount:
-		pass
-	elif new_amount < amount:
-		pass
-	else: return
-		
-	label.text = str(new_amount)
-	#blink()
 
 func blink() -> void:
 	blink_rect.show()

@@ -6,30 +6,98 @@
 [ext_resource type="Texture2D" uid="uid://c0b57paabmggo" path="res://assets/16x16/fa594.png" id="4_6v77t"]
 [ext_resource type="Script" uid="uid://c75up6nj6vpb8" path="res://scripts/stat_view.gd" id="5_script"]
 
-[node name="StatView" type="HBoxContainer" unique_id=1991251692]
+[sub_resource type="Gradient" id="Gradient_6v77t"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.012000001, 0.039866667, 0.05, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ip8sb"]
+gradient = SubResource("Gradient_6v77t")
+width = 256
+height = 20
+
+[sub_resource type="Gradient" id="Gradient_wxr1b"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.69714266, 0.92571414)
+colors = PackedColorArray(1, 1, 1, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6v77t"]
+gradient = SubResource("Gradient_wxr1b")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_155bh"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.24000001, 0.79733336, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wxr1b"]
+gradient = SubResource("Gradient_155bh")
+width = 256
+height = 20
+
+[node name="StatView" type="Control" unique_id=817108636]
 custom_minimum_size = Vector2(0, 64)
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 31.0
-offset_top = -81.0
-offset_right = 235.0
-offset_bottom = -17.0
-grow_vertical = 0
-theme_override_constants/separation = 24
+layout_mode = 3
+anchors_preset = 0
+offset_right = 328.0
+offset_bottom = 64.0
 script = ExtResource("5_script")
 
-[node name="Health" parent="." unique_id=700857510 instance=ExtResource("2_155bh")]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=970596962]
+layout_mode = 1
+offset_right = 328.0
+offset_bottom = 104.0
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=239180964]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Health" parent="VBoxContainer/HBoxContainer" unique_id=700857510 instance=ExtResource("2_155bh")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Attack" parent="." unique_id=791123208 instance=ExtResource("2_155bh")]
+[node name="Attack" parent="VBoxContainer/HBoxContainer" unique_id=791123208 instance=ExtResource("2_155bh")]
+unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("1_f3vng")
 
-[node name="Defense" parent="." unique_id=1289091517 instance=ExtResource("2_155bh")]
+[node name="Defense" parent="VBoxContainer/HBoxContainer" unique_id=1289091517 instance=ExtResource("2_155bh")]
+unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("3_wxr1b")
 
-[node name="Magic" parent="." unique_id=1623789566 instance=ExtResource("2_155bh")]
+[node name="Magic" parent="VBoxContainer/HBoxContainer" unique_id=1623789566 instance=ExtResource("2_155bh")]
+unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("4_6v77t")
+
+[node name="ProgressBar" type="TextureProgressBar" parent="VBoxContainer" unique_id=965116866]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+value = 70.0
+nine_patch_stretch = true
+stretch_margin_left = 20
+stretch_margin_top = 4
+stretch_margin_right = 20
+stretch_margin_bottom = 4
+texture_under = SubResource("GradientTexture2D_ip8sb")
+texture_over = SubResource("GradientTexture2D_6v77t")
+texture_progress = SubResource("GradientTexture2D_wxr1b")
+
+[node name="Label" type="Label" parent="VBoxContainer/ProgressBar" unique_id=1481257655]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -12.0
+offset_right = 38.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 4
+text = "70/100 XP"
+horizontal_alignment = 1
+vertical_alignment = 1

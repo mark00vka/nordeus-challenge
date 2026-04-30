@@ -1,12 +1,12 @@
 class_name StatView
-extends HBoxContainer
+extends Control
 
 @export var entity : Entity
 
-@onready var _attack : StatPanel = $Attack
-@onready var _health : StatPanel = $Health
-@onready var _defense : StatPanel = $Defense
-@onready var _magic : StatPanel = $Magic
+@onready var _attack : StatPanel = %Attack
+@onready var _health : StatPanel = %Health
+@onready var _defense : StatPanel = %Defense
+@onready var _magic : StatPanel = %Magic
 
 func _ready() -> void:
 	EventBus.stats_changed.connect(refresh)
@@ -16,10 +16,10 @@ func _ready() -> void:
 func refresh() -> void:
 	if entity == null or entity.health == null:
 		return
-	_health.change_amount(entity.health.effective_value)
-	_attack.change_amount(entity.attack.effective_value)
-	_defense.change_amount(entity.defense.effective_value)
-	_magic.change_amount(entity.magic.effective_value)
+	_health.label.text = str(entity.health.effective_value) #+ "/" + str(entity.health.base_value)
+	_attack.label.text = str(entity.attack.effective_value)
+	_defense.label.text = str(entity.defense.effective_value)
+	_magic.label.text = str(entity.magic.effective_value)
 
 func _on_effect_applied(effect: Effect) -> void:
 	if effect.target != entity: return

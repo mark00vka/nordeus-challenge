@@ -26,6 +26,7 @@ func toggle(on: bool) -> void:
 		tween_opacity(1.0)
 	else:
 		modulate.a = 1.0
+		if not is_inside_tree(): return
 		await tween_opacity(0.0).finished
 		hide()
 		
@@ -36,16 +37,22 @@ func tween_opacity(to: float) -> Tween:
 	return opacity_tween
 
 func set_content(text: String) -> void:
-	for i in 9:
-		text = bold(text, str(i))
-		text = italic(text, str(i))
-	
-	for s in ["attack", "defense", "health", "magic"]:
-		text = bold(text, s)
-		text = italic(text, s)
-		#text = text.replace(s, "[img]res://assets/32x32/" + s + ".png[/img]")
-		text = text.replace(s, s + " [img]res://assets/32x32/" + s + ".png[/img]")
+	text = bold_numbers(text)
+	text = add_stat_icons(text)
 	content.text = text
+
+static func bold_numbers(string: String) -> String:
+	for i in 10:
+		string = bold(string, str(i))
+		string = italic(string, str(i))
+	return string
+	
+static func add_stat_icons(string: String) -> String:
+	for s in ["attack", "defense", "HP", "magic"]:
+		string = bold(string, s)
+		string = italic(string, s)
+		string = string.replace(s,  "[img]res://assets/32x32/" + s + ".png[/img]" + s + " ")
+	return string
 
 static func bold(string: String, what: String) -> String:
 	return string.replace(what, "[b]" + what + "[/b]")

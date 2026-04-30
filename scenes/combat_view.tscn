@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c2vjkl40lkohe" path="res://assets/32rogues/monsters.png" id="4_3i4nd"]
 [ext_resource type="Script" uid="uid://dm21g762p82pk" path="res://scripts/enemy.gd" id="4_enemy"]
 [ext_resource type="PackedScene" uid="uid://b2qkyacqpwma1" path="res://scenes/skills_view.tscn" id="6_tnpne"]
+[ext_resource type="Script" uid="uid://d1bucf5npgcil" path="res://scripts/event_log.gd" id="8_qa2i7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j6rd3"]
 atlas = ExtResource("4_3i4nd")
@@ -16,8 +17,8 @@ region = Rect2(128, 160, 32, 32)
 script = ExtResource("1_tnpne")
 player = NodePath("Player")
 enemy = NodePath("Enemy")
-player_skills_view = NodePath("CanvasLayer/SkillsView")
-enemy_skills_view = NodePath("CanvasLayer/EnemySkillsView")
+player_skills_view = NodePath("CanvasLayer/SkillsContainer/SkillsView")
+enemy_skills_view = NodePath("CanvasLayer/SkillsContainer/EnemySkillsView")
 
 [node name="Player" type="Sprite2D" parent="." unique_id=2002670731]
 position = Vector2(-72, 0)
@@ -32,65 +33,62 @@ script = ExtResource("4_enemy")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=792061051]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1704537664]
-anchors_preset = -1
-anchor_top = 0.71000004
-anchor_right = 0.335
-anchor_bottom = 0.93
-offset_left = 31.0
-offset_top = -3.0517578e-05
-offset_right = 31.0
-grow_vertical = 0
-theme_override_constants/separation = 12
-metadata/_edit_use_anchors_ = true
-
 [node name="StatView" parent="CanvasLayer" unique_id=1991251692 node_paths=PackedStringArray("entity") instance=ExtResource("2_j6rd3")]
-anchors_preset = 0
-anchor_top = 0.0
-anchor_bottom = 0.0
 offset_left = 40.0
 offset_top = 32.0
 offset_right = 368.0
 offset_bottom = 96.0
-grow_vertical = 1
 entity = NodePath("../../Player")
-
-[node name="SkillsView" parent="CanvasLayer" unique_id=100076323 instance=ExtResource("6_tnpne")]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = -128.0
-offset_right = 368.0
-offset_bottom = -64.0
-grow_vertical = 0
 
 [node name="EnemyStatView" parent="CanvasLayer" unique_id=1234567801 node_paths=PackedStringArray("entity") instance=ExtResource("2_j6rd3")]
 anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 0.0
 anchor_right = 1.0
-anchor_bottom = 0.0
 offset_left = -368.0
 offset_top = 32.0
 offset_right = -40.0
 offset_bottom = 96.0
 grow_horizontal = 0
-grow_vertical = 1
 entity = NodePath("../../Enemy")
 
-[node name="EnemySkillsView" parent="CanvasLayer" unique_id=1234567802 instance=ExtResource("6_tnpne")]
-anchors_preset = 3
-anchor_left = 1.0
+[node name="SkillsContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=407680975]
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -368.0
-offset_top = -128.0
-offset_right = -40.0
-offset_bottom = -64.0
-grow_horizontal = 0
+offset_top = -150.0
+offset_bottom = -86.0
+grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="SkillsView" parent="CanvasLayer/SkillsContainer" unique_id=100076323 instance=ExtResource("6_tnpne")]
+layout_mode = 2
+
+[node name="EnemySkillsView" parent="CanvasLayer/SkillsContainer" unique_id=1234567802 instance=ExtResource("6_tnpne")]
+visible = false
+layout_mode = 2
+
+[node name="EventLog" type="RichTextLabel" parent="CanvasLayer" unique_id=1417415871]
+custom_minimum_size = Vector2(0, 140)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -304.0
+offset_bottom = -164.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+bbcode_enabled = true
+text = "Witch used [img=32x32]res://assets/32x32/fb666.png[/img] Shadow Bolt
+  → Witch dealt 6 damage to Player (HP 12 → 6)"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("8_qa2i7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=730563557]
 zoom = Vector2(3, 3)

@@ -6,7 +6,7 @@ static var skills : Dictionary[String, Skill] = {
 	], 671),
 	"Shield Up": Skill.new("Shield Up", [
 		Skill.SkillEffect.new(Effect.new(2, Effect.Stat.DEFENSE).set_temporary(2), Skill.Target.SELF)
-	], 644),
+	], 644),	
 	"Battle Cry": Skill.new("Battle Cry", [
 		Skill.SkillEffect.new(Effect.new(2, Effect.Stat.ATTACK).set_temporary(2), Skill.Target.SELF)
 	], 695),

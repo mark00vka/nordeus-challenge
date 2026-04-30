@@ -2,12 +2,20 @@
 class_name Entity
 extends Sprite2D
 
+const XP_FOR_LEVEL = [0, 0,]
+
 var health : Health
 var attack : Attack
 var defense : Defense
 var magic : Magic
 
 var effects : Array[Effect]
+
+var level : int :
+	get(): return int(log(xp / 100.0) / log(2))
+var xp : int = 0 :
+	set(value):
+		xp = value
 
 func init_stats(h: int, a: int, d: int, m: int) -> void:
 	health = Health.new()
@@ -46,7 +54,7 @@ func tick_effects() -> void:
 			continue
 			
 		e.turns_left -= 1
-		if e.turns_left > 0:
+		if e.turns_left >= 0:
 			remaining.append(e)
 		else:
 			e.remove()
