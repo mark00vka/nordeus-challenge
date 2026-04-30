@@ -3,8 +3,8 @@ extends RefCounted
 
 enum Stat {NONE, HEALTH, ATTACK, DEFENSE, MAGIC}
 
-const BASE_STAT := 5
-const STAT_SCALE := 0.25
+const BASE_STAT := 0
+const STAT_SCALE := 1
 
 var affected_stat := Stat.NONE
 var scale := Stat.NONE
@@ -46,7 +46,10 @@ func remove() -> void:
 	target.get_stat(affected_stat).effective_value -= effective_value
 
 func _compute_effective_value() -> void:
-	var multiplier = 1.0
+	effective_value = base_value
+	var sgn = sign(base_value)
 	if scale and source:
-		multiplier +=  (source.get_stat(scale).effective_value - BASE_STAT) * STAT_SCALE
-	effective_value = int(base_value * multiplier)
+		effective_value += sgn * (source.get_stat(scale).effective_value - BASE_STAT) * STAT_SCALE
+		if scale == Stat.ATTACK:
+			effective_value -= sgn * (target.get_stat(Stat.DEFENSE).effective_value - BASE_STAT) * STAT_SCALE
+	

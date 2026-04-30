@@ -1,6 +1,8 @@
 class_name CombatSequence
 extends Node
 
+const TURN_TIME_DELAY := 0.5
+
 var player : Player
 var enemy : Enemy
 var combat_over : bool = false
@@ -24,7 +26,9 @@ func _run() -> void:
 		_cast_player(p_skill)
 		if _check_deaths():
 			break
-
+		
+		await get_tree().create_timer(TURN_TIME_DELAY).timeout
+		
 		var e_skill: Skill = enemy_turn()
 		if e_skill != null:
 			_cast_enemy(e_skill)
@@ -37,6 +41,8 @@ func _run() -> void:
 		CombatLog.turn_end(turn, player, enemy)
 		EventBus.stats_changed.emit()
 		EventBus.turn_ended.emit()
+		
+		await get_tree().create_timer(TURN_TIME_DELAY).timeout
 
 func player_turn() -> void:
 	turn += 1
@@ -68,6 +74,7 @@ func _cast(source: Entity, target: Entity, skill: Skill,
 
 func _tick(entity: Entity, entity_name: String) -> void:
 	for e in entity.effects:
+		if e.turns_left < 0: continue
 		if e.turns_left - 1 <= 0:
 			CombatLog.buff_expired(turn, entity_name, e)
 	entity.tick_effects()

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://od1hessk8i2l"]
+
+[ext_resource type="Script" uid="uid://4iws0cscmu06" path="res://scripts/tooltip.gd" id="1_7dicn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvr4a"]
+bg_color = Color(0, 0, 0, 0.6627451)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 0.8862745)
+corner_detail = 20
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[node name="Tooltip" type="PanelContainer" unique_id=1246550504]
+top_level = true
+z_index = 50
+anchors_preset = -1
+offset_right = 232.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvr4a")
+script = ExtResource("1_7dicn")
+
+[node name="Content" type="RichTextLabel" parent="." unique_id=636738027]
+layout_mode = 2
+theme_override_font_sizes/bold_italics_font_size = 18
+bbcode_enabled = true
+text = "Deals 2 damage to enemy
+Scaled by [b][i]attack [img]res://assets/32x32/attack.png[/img][/i][/b]
+Reduced by enemy's [b][i]defense [img]res://assets/32x32/defense.png[/img][/i][/b]
+"
+fit_content = true
+autowrap_mode = 0

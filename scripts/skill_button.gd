@@ -1,17 +1,19 @@
 class_name SkillButton
 extends TextureButton
 
+@onready var tooltip: Tooltip = $Tooltip
 
 var skill : Skill :
 	set(v):
 		skill = v
 		texture_normal = skill.icon64
-		
-		tooltip_text = ""
+		var text = ""
 		for e in skill.effects:
-			tooltip_text += get_description(e)
+			text += get_description(e)
 			
 		%Label.text = skill.name
+		#tooltip_text = text
+		tooltip.set_content(text)
 
 func get_description(e : Skill.SkillEffect) -> String:
 	var target : String = "self" if e.target == Skill.Target.SELF else "enemy"
@@ -23,9 +25,9 @@ func get_description(e : Skill.SkillEffect) -> String:
 	match stat:
 		Effect.Stat.HEALTH:
 			if value < 0:
-				line = "Deals " + str(-value) + " damage to " + target
+				line = "Deals " + str(-value) + " damage to " + target + "\n"
 			else:
-				line = "Heals " + target + " for " + str(value) + " health"
+				line = "Heals " + target + " for " + str(value) + " health\n"
 		_:
 			match stat:
 				Effect.Stat.ATTACK: s = "attack"
@@ -33,9 +35,9 @@ func get_description(e : Skill.SkillEffect) -> String:
 				Effect.Stat.MAGIC: s = "magic"
 				
 			if value < 0:
-				line = "Decreases " + target + " " + s + " by " + str(-value)
+				line = "Decreases " + target + " " + s + " by " + str(-value) + " \n"
 			else:
-				line = "Increases " + target + " " + s + " by " + str(value)
+				line = "Increases " + target + " " + s + " by " + str(value) + " \n"
 			
 	var sc := e.effect.scale
 	match sc:
@@ -45,7 +47,47 @@ func get_description(e : Skill.SkillEffect) -> String:
 		Effect.Stat.MAGIC: s = "magic"
 		_: return line
 		
-	line += "\nScaled by " + s + "\n"
+	line += "Scaled by " + s + "\n"
+	if sc == Effect.Stat.ATTACK:
+		line += "Reduced by enemy's defense\n"
+	return line
+
+func get_description_alt(e : Skill.SkillEffect) -> String:
+	var target : String = "self" if e.target == Skill.Target.SELF else "enemy"
+	var value = e.effect.base_value
+	var stat = e.effect.affected_stat
+	var line : String
+	var scale_stat : String
+	
+	var sc := e.effect.scale
+	match sc:
+		Effect.Stat.ATTACK: scale_stat = " + attack"
+		Effect.Stat.HEALTH: scale_stat = " + health"
+		Effect.Stat.DEFENSE: scale_stat = " + defense"
+		Effect.Stat.MAGIC: scale_stat = " + magic"
+		_: scale_stat = ""
+	
+	if sc == Effect.Stat.ATTACK:
+		scale_stat += " - defense\n"
+		
+	match stat:
+		Effect.Stat.HEALTH:
+			if value < 0:
+				line = "Deals " + str(-value) + scale_stat + " damage to " + target + "\n"
+			else:
+				line = "Heals " + target + " for " + str(value) + scale_stat + "\n"
+		_:
+			var affected_stat : String
+			match stat:
+				Effect.Stat.ATTACK: affected_stat = "attack"
+				Effect.Stat.DEFENSE: affected_stat = "defense"
+				Effect.Stat.MAGIC: affected_stat = "magic"
+				
+			if value < 0:
+				line = "Decreases " + target + " " + affected_stat + " by " + str(-value) + scale_stat + "\n"
+			else:
+				line = "Increases " + target + " " + affected_stat + " by " + str(value) + scale_stat + "\n"
+			
 	return line
 
 func _on_pressed() -> void:

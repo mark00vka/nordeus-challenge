@@ -9,7 +9,6 @@ script = ExtResource("1_1k5cu")
 
 [node name="SkillButton" parent="." unique_id=547312895 instance=ExtResource("2_1k5cu")]
 layout_mode = 2
-tooltip_text = "Deals 2 damage"
 
 [node name="SkillButton2" parent="." unique_id=1123232976 instance=ExtResource("2_1k5cu")]
 layout_mode = 2

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://m3fpifh7ditb" path="res://assets/64x64/fc81.png" id="1_n3pki"]
 [ext_resource type="Script" uid="uid://dvidjokwev6ad" path="res://scripts/skill_button.gd" id="2_xafvn"]
+[ext_resource type="PackedScene" uid="uid://od1hessk8i2l" path="res://scenes/tooltip.tscn" id="3_ka5vw"]
 
 [node name="SkillButton" type="TextureButton" unique_id=547312895]
 size_flags_horizontal = 3
@@ -54,5 +55,12 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Shadow Bolt"
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="Tooltip" parent="." unique_id=1246550504 instance=ExtResource("3_ka5vw")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+grow_horizontal = 1
+grow_vertical = 1
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
