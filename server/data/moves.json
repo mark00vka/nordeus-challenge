@@ -1,0 +1,151 @@
+{
+  "Slash": {
+    "icon_index": 671,
+    "effects": [
+      { "stat": "health", "value": -2, "scale": "attack", "target": "enemy", "duration": -1 }
+    ]
+  },
+  "Shield Up": {
+    "icon_index": 644,
+    "effects": [
+      { "stat": "defense", "value": 2, "scale": null, "target": "self", "duration": 2 }
+    ]
+  },
+  "Battle Cry": {
+    "icon_index": 695,
+    "effects": [
+      { "stat": "attack", "value": 2, "scale": null, "target": "self", "duration": 2 }
+    ]
+  },
+  "Second Wind": {
+    "icon_index": 688,
+    "effects": [
+      { "stat": "health", "value": 2, "scale": "magic", "target": "self", "duration": -1 }
+    ]
+  },
+  "Shadow Bolt": {
+    "icon_index": 666,
+    "effects": [
+      { "stat": "health", "value": -2, "scale": "magic", "target": "enemy", "duration": -1 }
+    ]
+  },
+  "Drain Life": {
+    "icon_index": 1166,
+    "effects": [
+      { "stat": "health", "value": -1, "scale": "magic", "target": "enemy", "duration": -1 },
+      { "stat": "health", "value": 1, "scale": "magic", "target": "self", "duration": -1 }
+    ]
+  },
+  "Curse": {
+    "icon_index": 1049,
+    "effects": [
+      { "stat": "attack", "value": -2, "scale": null, "target": "enemy", "duration": 2 }
+    ]
+  },
+  "Dark Pact": {
+    "icon_index": 308,
+    "effects": [
+      { "stat": "health", "value": -1, "scale": null, "target": "self", "duration": -1 },
+      { "stat": "magic", "value": 2, "scale": null, "target": "self", "duration": 2 }
+    ]
+  },
+  "Bite": {
+    "icon_index": 827,
+    "effects": [
+      { "stat": "health", "value": -2, "scale": "attack", "target": "enemy", "duration": -1 }
+    ]
+  },
+  "Web Throw": {
+    "icon_index": 828,
+    "effects": [
+      { "stat": "health", "value": -1, "scale": "attack", "target": "enemy", "duration": -1 },
+      { "stat": "defense", "value": -1, "scale": null, "target": "enemy", "duration": 2 }
+    ]
+  },
+  "Pounce": {
+    "icon_index": 671,
+    "effects": [
+      { "stat": "health", "value": -3, "scale": "attack", "target": "enemy", "duration": -1 }
+    ]
+  },
+  "Skitter": {
+    "icon_index": 857,
+    "effects": [
+      { "stat": "defense", "value": 3, "scale": null, "target": "self", "duration": 2 }
+    ]
+  },
+  "Flame Breath": {
+    "icon_index": 666,
+    "effects": [
+      { "stat": "health", "value": -3, "scale": "magic", "target": "enemy", "duration": -1 }
+    ]
+  },
+  "Claw Swipe": {
+    "icon_index": 963,
+    "effects": [
+      { "stat": "health", "value": -2, "scale": "attack", "target": "enemy", "duration": -1 }
+    ]
+  },
+  "Intimidate": {
+    "icon_index": 719,
+    "effects": [
+      { "stat": "attack", "value": -3, "scale": null, "target": "enemy", "duration": 2 }
+    ]
+  },
+  "Dragon Scales": {
+    "icon_index": 213,
+    "effects": [
+      { "stat": "defense", "value": 4, "scale": null, "target": "self", "duration": 2 }
+    ]
+  },
+  "Rusty Blade": {
+    "icon_index": 671,
+    "effects": [
+      { "stat": "health", "value": -2, "scale": "attack", "target": "enemy", "duration": -1 }
+    ]
+  },
+  "Dirty Kick": {
+    "icon_index": 828,
+    "effects": [
+      { "stat": "health", "value": -1, "scale": "attack", "target": "enemy", "duration": -1 },
+      { "stat": "defense", "value": -1, "scale": null, "target": "enemy", "duration": 2 }
+    ]
+  },
+  "Frenzy": {
+    "icon_index": 695,
+    "effects": [
+      { "stat": "attack", "value": 2, "scale": null, "target": "self", "duration": 2 }
+    ]
+  },
+  "Headbutt": {
+    "icon_index": 671,
+    "effects": [
+      { "stat": "health", "value": -3, "scale": "attack", "target": "enemy", "duration": -1 }
+    ]
+  },
+  "Firebolt": {
+    "icon_index": 666,
+    "effects": [
+      { "stat": "health", "value": -2, "scale": "magic", "target": "enemy", "duration": -1 }
+    ]
+  },
+  "Arcane Surge": {
+    "icon_index": 308,
+    "effects": [
+      { "stat": "magic", "value": 2, "scale": null, "target": "self", "duration": 2 }
+    ]
+  },
+  "Mana Drain": {
+    "icon_index": 1166,
+    "effects": [
+      { "stat": "health", "value": -1, "scale": "magic", "target": "enemy", "duration": -1 },
+      { "stat": "magic", "value": -1, "scale": null, "target": "enemy", "duration": 2 }
+    ]
+  },
+  "Hex Shield": {
+    "icon_index": 644,
+    "effects": [
+      { "stat": "defense", "value": 2, "scale": null, "target": "self", "duration": 2 }
+    ]
+  }
+}

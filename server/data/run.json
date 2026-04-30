@@ -1,0 +1,7 @@
+{
+  "hero": {
+    "stats": { "health": 12, "attack": 5, "defense": 5, "magic": 5 },
+    "starting_moves": ["Slash", "Shield Up", "Battle Cry", "Second Wind"]
+  },
+  "encounters": ["Witch", "Goblin Warrior", "Giant Spider", "Goblin Mage", "Dragon"]
+}
