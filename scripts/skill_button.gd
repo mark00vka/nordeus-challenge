@@ -9,7 +9,7 @@ var skill : Skill :
 		texture_normal = skill.icon64
 		var text = ""
 		for e in skill.effects:
-			text += get_description(e)
+			text += get_description_alt(e)
 			
 		%Label.text = skill.name
 		#tooltip_text = text
@@ -64,10 +64,10 @@ func get_description_alt(e : Skill.SkillEffect) -> String:
 	
 	var sc := e.effect.scale
 	match sc:
-		Effect.Stat.ATTACK: scale_stat = " + attack"
-		Effect.Stat.HEALTH: scale_stat = " + HP"
-		Effect.Stat.DEFENSE: scale_stat = " + defense"
-		Effect.Stat.MAGIC: scale_stat = " + magic"
+		Effect.Stat.ATTACK: scale_stat = " * attack"
+		Effect.Stat.HEALTH: scale_stat = " * HP"
+		Effect.Stat.DEFENSE: scale_stat = " * defense"
+		Effect.Stat.MAGIC: scale_stat = " * magic"
 		_: scale_stat = ""
 	
 	if sc == Effect.Stat.ATTACK:
@@ -78,7 +78,7 @@ func get_description_alt(e : Skill.SkillEffect) -> String:
 			if value < 0:
 				line = "Deals " + str(-value) + scale_stat + " damage to " + target + "\n"
 			else:
-				line = "Heals " + target + " for " + str(value) + scale_stat + "\n"
+				line = "Heals " + target + " for  " + str(value) + scale_stat + "\n"
 		_:
 			var affected_stat : String
 			match stat:
@@ -87,10 +87,14 @@ func get_description_alt(e : Skill.SkillEffect) -> String:
 				Effect.Stat.MAGIC: affected_stat = "magic"
 				
 			if value < 0:
-				line = "Decreases " + target + " " + affected_stat + " by " + str(-value) + scale_stat + "\n"
+				line = "Decreases " + target + " " + affected_stat + " by  " + str(-value) + scale_stat + " \n"
 			else:
-				line = "Increases " + target + " " + affected_stat + " by " + str(value) + scale_stat + "\n"
-			
+				line = "Increases " + target + " " + affected_stat + " by  " + str(value) + scale_stat + " \n"
+	
+	if e.effect.turns_left > 0:
+		line += "Lasts for %d turns\n" % e.effect.turns_left
+		
+	
 	return line
 
 func _on_pressed() -> void:
