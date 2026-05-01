@@ -12,6 +12,7 @@ var selected : int = -1
 func _ready() -> void:
 	skills_view.set_interactive(false)
 	_place_skills()
+	_update_buttons.call_deferred()
 	
 
 func _place_skills() -> void:
@@ -42,6 +43,7 @@ func _on_skill_selected(index: int) -> void:
 	var skill : Skill = item_list.get_child(index).skill
 	GameManager.hero_moves_equiped[skills_view.selected] = skill.name
 	skills_view.set_skill(skills_view.selected, skill)
+	_update_buttons()
 
 func deselect() -> void:
 	selection.hide()
@@ -52,3 +54,7 @@ func set_selected(index: int) -> void:
 	selection.global_position = item_list.get_child(index).global_position
 	selected = index
 	
+func _update_buttons() -> void:
+	for child : SkillButton in item_list.get_children():
+		var equiped = GameManager.hero_moves_equiped.has(child.skill.name)
+		child.disable_button(equiped)

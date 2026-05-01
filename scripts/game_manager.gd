@@ -14,7 +14,16 @@ var next_enemy_id : String = ""
 var hero_stats : Dictionary = { "health": 12, "attack": 5, "defense": 5, "magic": 5 }
 var hero_moves_learnt : Array[String] = ["Slash", "Shield Up", "Battle Cry", "Second Wind"]
 var hero_moves_equiped : Array[String] = hero_moves_learnt
-var hero_xp : int = 0
+
+var hero_xp : int = 0:
+	set(value):
+		var prev_lvl = hero_level
+		hero_xp = value
+		for i in range(prev_lvl, hero_level):
+			_on_player_level_up()
+			
+var hero_level : int :
+	get(): return int(log(hero_xp / 100.0) / log(2))
 
 var run_loaded : bool = false
 
@@ -82,3 +91,9 @@ func _on_enemy_died() -> void:
 func _on_player_died() -> void:
 	await get_tree().create_timer(END_PAUSE_SECONDS).timeout
 	get_tree().change_scene_to_file.call_deferred(LOSE_SCENE)
+
+func _on_player_level_up() -> void:
+	hero_stats["health"] += 1
+	hero_stats["attack"] += 1
+	hero_stats["defense"] += 1
+	hero_stats["magic"] += 1

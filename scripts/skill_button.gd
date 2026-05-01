@@ -97,5 +97,9 @@ func get_description_alt(e : Skill.SkillEffect) -> String:
 	
 	return line
 
+func disable_button(val: bool) -> void:
+	disabled = val
+	$DisabledRect.visible = val
+
 func _on_pressed() -> void:
 	EventBus.player_skill_pressed.emit(skill)

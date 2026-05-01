@@ -11,11 +11,6 @@ var magic : Magic
 
 var effects : Array[Effect]
 
-var level : int :
-	get(): return int(log(xp / 100.0) / log(2))
-var xp : int = 0 :
-	set(value):
-		xp = value
 
 func init_stats(h: int, a: int, d: int, m: int) -> void:
 	health = Health.new()
