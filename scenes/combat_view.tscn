@@ -60,7 +60,7 @@ offset_top = -150.0
 offset_bottom = -86.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 80
+theme_override_constants/separation = 400
 alignment = 1
 
 [node name="SkillsView" parent="CanvasLayer/SkillsContainer" unique_id=100076323 instance=ExtResource("6_tnpne")]

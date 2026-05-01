@@ -1,27 +1,27 @@
 {
   "Witch": {
-    "display_name": "Witch",
-    "stats": { "health": 10, "attack": 4, "defense": 3, "magic": 4 },
-    "moves": ["Shadow Bolt", "Curse", "Drain Life", "Dark Pact"]
+	"display_name": "Witch",
+	"stats": { "health": 10, "attack": 4, "defense": 3, "magic": 4 },
+	"moves": ["Shadow Bolt", "Curse", "Drain Life", "Dark Pact"]
   },
   "Goblin Warrior": {
-    "display_name": "Goblin Warrior",
-    "stats": { "health": 16, "attack": 6, "defense": 4, "magic": 1 },
-    "moves": ["Rusty Blade", "Dirty Kick", "Frenzy", "Headbutt"]
+	"display_name": "Goblin Warrior",
+	"stats": { "health": 16, "attack": 4, "defense": 4, "magic": 1 },
+	"moves": ["Rusty Blade", "Dirty Kick", "Frenzy", "Headbutt"]
   },
   "Giant Spider": {
-    "display_name": "Giant Spider",
-    "stats": { "health": 14, "attack": 5, "defense": 4, "magic": 1 },
-    "moves": ["Bite", "Web Throw", "Pounce", "Skitter"]
+	"display_name": "Giant Spider",
+	"stats": { "health": 14, "attack": 5, "defense": 4, "magic": 3 },
+	"moves": ["Bite", "Web Throw", "Pounce", "Skitter"]
   },
   "Goblin Mage": {
-    "display_name": "Goblin Mage",
-    "stats": { "health": 12, "attack": 2, "defense": 3, "magic": 5 },
-    "moves": ["Firebolt", "Arcane Surge", "Mana Drain", "Hex Shield"]
+	"display_name": "Goblin Mage",
+	"stats": { "health": 12, "attack": 2, "defense": 3, "magic": 5 },
+	"moves": ["Firebolt", "Arcane Surge", "Mana Drain", "Hex Shield"]
   },
   "Dragon": {
-    "display_name": "Dragon",
-    "stats": { "health": 25, "attack": 6, "defense": 2, "magic": 3 },
-    "moves": ["Flame Breath", "Claw Swipe", "Intimidate", "Dragon Scales"]
+	"display_name": "Dragon",
+	"stats": { "health": 25, "attack": 6, "defense": 2, "magic": 3 },
+	"moves": ["Flame Breath", "Claw Swipe", "Intimidate", "Dragon Scales"]
   }
 }

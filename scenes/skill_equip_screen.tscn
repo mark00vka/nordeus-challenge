@@ -4,6 +4,18 @@
 [ext_resource type="Script" uid="uid://c286685bwoxy0" path="res://scripts/skill_equip_screen.gd" id="1_t22pp"]
 [ext_resource type="PackedScene" uid="uid://b2qkyacqpwma1" path="res://scenes/skills_view.tscn" id="2_t22pp"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t22pp"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
 [node name="SkillEquipScreen" type="Control" unique_id=974011168]
 layout_mode = 3
 anchors_preset = 15
@@ -58,7 +70,6 @@ layout_mode = 2
 
 [node name="SkillsView" parent="VBoxContainer" unique_id=100076323 instance=ExtResource("2_t22pp")]
 layout_mode = 2
-size_flags_horizontal = 4
 
 [node name="NextCombatButton" type="Button" parent="." unique_id=644070255]
 layout_mode = 1
@@ -74,5 +85,22 @@ offset_bottom = -28.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "Next Combat"
+
+[node name="Selection" type="Panel" parent="." unique_id=492504113]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t22pp")
 
 [connection signal="pressed" from="NextCombatButton" to="." method="_on_next_combat_button_pressed"]

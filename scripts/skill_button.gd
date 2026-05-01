@@ -64,10 +64,10 @@ func get_description_alt(e : Skill.SkillEffect) -> String:
 	
 	var sc := e.effect.scale
 	match sc:
-		Effect.Stat.ATTACK: scale_stat = " * attack"
-		Effect.Stat.HEALTH: scale_stat = " * HP"
-		Effect.Stat.DEFENSE: scale_stat = " * defense"
-		Effect.Stat.MAGIC: scale_stat = " * magic"
+		Effect.Stat.ATTACK: scale_stat = " x attack"
+		Effect.Stat.HEALTH: scale_stat = " x HP"
+		Effect.Stat.DEFENSE: scale_stat = " x defense"
+		Effect.Stat.MAGIC: scale_stat = " x magic"
 		_: scale_stat = ""
 	
 	if sc == Effect.Stat.ATTACK:
