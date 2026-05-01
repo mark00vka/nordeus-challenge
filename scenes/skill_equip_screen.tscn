@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dhdl8pqnxgsgp"]
+
+[ext_resource type="PackedScene" uid="uid://cdwjpk7avfaen" path="res://scenes/skill_button.tscn" id="1_ls0m5"]
+[ext_resource type="Script" uid="uid://c286685bwoxy0" path="res://scripts/skill_equip_screen.gd" id="1_t22pp"]
+[ext_resource type="PackedScene" uid="uid://b2qkyacqpwma1" path="res://scenes/skills_view.tscn" id="2_t22pp"]
+
+[node name="SkillEquipScreen" type="Control" unique_id=974011168]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t22pp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=733464817]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18
+anchor_top = 0.041666668
+anchor_right = 0.82
+anchor_bottom = 0.9583333
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 64
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemList" type="GridContainer" parent="VBoxContainer" unique_id=1779468743]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 72
+columns = 6
+
+[node name="SkillButton" parent="VBoxContainer/ItemList" unique_id=547312895 instance=ExtResource("1_ls0m5")]
+layout_mode = 2
+
+[node name="SkillButton2" parent="VBoxContainer/ItemList" unique_id=374029472 instance=ExtResource("1_ls0m5")]
+layout_mode = 2
+
+[node name="SkillButton3" parent="VBoxContainer/ItemList" unique_id=98628256 instance=ExtResource("1_ls0m5")]
+layout_mode = 2
+
+[node name="SkillButton4" parent="VBoxContainer/ItemList" unique_id=2135847844 instance=ExtResource("1_ls0m5")]
+layout_mode = 2
+
+[node name="SkillButton5" parent="VBoxContainer/ItemList" unique_id=2059418337 instance=ExtResource("1_ls0m5")]
+layout_mode = 2
+
+[node name="SkillButton6" parent="VBoxContainer/ItemList" unique_id=493382138 instance=ExtResource("1_ls0m5")]
+layout_mode = 2
+
+[node name="SkillButton7" parent="VBoxContainer/ItemList" unique_id=919611640 instance=ExtResource("1_ls0m5")]
+layout_mode = 2
+
+[node name="SkillButton8" parent="VBoxContainer/ItemList" unique_id=841152447 instance=ExtResource("1_ls0m5")]
+layout_mode = 2
+
+[node name="SkillsView" parent="VBoxContainer" unique_id=100076323 instance=ExtResource("2_t22pp")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="NextCombatButton" type="Button" parent="." unique_id=644070255]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -147.0
+offset_top = -59.0
+offset_right = -37.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Next Combat"
+
+[connection signal="pressed" from="NextCombatButton" to="." method="_on_next_combat_button_pressed"]

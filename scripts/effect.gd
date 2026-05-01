@@ -24,6 +24,12 @@ func set_temporary(turns: int) -> Effect:
 	turns_left = turns
 	return self
 
+func duplicate() -> Effect:
+	var e := Effect.new(base_value, affected_stat)
+	e.scale = scale
+	e.turns_left = turns_left
+	e.source = source
+	return e
 
 func apply(entity: Entity) -> void:
 	target = entity

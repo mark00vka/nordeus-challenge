@@ -3,12 +3,20 @@ extends Node
 const COMBAT_SCENE := "res://scenes/combat_view.tscn"
 const LOSE_SCENE   := "res://scenes/lose_view.tscn"
 const MENU_SCENE   := "res://scenes/main_menu.tscn"
+const SKILL_EQUIP_SCENE   := "res://scenes/skill_equip_screen.tscn"
 
-const WIN_PAUSE_SECONDS := 4.0
+const END_PAUSE_SECONDS := 4.0
 
-var enemy_sequence : Array[String] = ["Witch", "Giant Spider", "Dragon"]
+var enemy_sequence : Array[String] = []
 var current_index : int = 0
 var next_enemy_id : String = ""
+
+var hero_stats : Dictionary = { "health": 12, "attack": 5, "defense": 5, "magic": 5 }
+var hero_moves_learnt : Array[String] = ["Slash", "Shield Up", "Battle Cry", "Second Wind"]
+var hero_moves_equiped : Array[String] = hero_moves_learnt
+var hero_xp : int = 0
+
+var run_loaded : bool = false
 
 func _ready() -> void:
 	EventBus.enemy_died.connect(_on_enemy_died)
@@ -16,7 +24,23 @@ func _ready() -> void:
 
 func start_run() -> void:
 	current_index = 0
+	run_loaded = false
+	var cfg := await ApiClient.fetch_run()
+	if cfg.is_empty():
+		push_error("[GameManager] /run fetch failed; cannot start run")
+		go_to_main_menu()
+		return
+
+	DB.populate_from_run_config(cfg)
+	_apply_hero_defaults(cfg.get("hero", {}))
+	_apply_encounters(cfg.get("encounters", []))
+	if enemy_sequence.is_empty():
+		push_error("[GameManager] /run returned no encounters")
+		go_to_main_menu()
+		return
+
 	next_enemy_id = enemy_sequence[0]
+	run_loaded = true
 	get_tree().change_scene_to_file.call_deferred(COMBAT_SCENE)
 
 func restart() -> void:
@@ -24,12 +48,37 @@ func restart() -> void:
 
 func go_to_main_menu() -> void:
 	get_tree().change_scene_to_file.call_deferred(MENU_SCENE)
-
-func _on_enemy_died() -> void:
-	await get_tree().create_timer(WIN_PAUSE_SECONDS).timeout
-	current_index = mini(current_index + 1, enemy_sequence.size() - 1)
-	next_enemy_id = enemy_sequence[current_index]
+	
+func go_to_next_combat() -> void:
 	get_tree().change_scene_to_file.call_deferred(COMBAT_SCENE)
 
+func _apply_hero_defaults(hero_cfg: Dictionary) -> void:
+	if hero_cfg.has("stats"):
+		hero_stats = hero_cfg["stats"].duplicate()
+	if hero_cfg.has("starting_moves"):
+		hero_moves_learnt.clear()
+		for m in hero_cfg["starting_moves"]:
+			hero_moves_learnt.append(m)
+		hero_moves_equiped = hero_moves_learnt.duplicate_deep()
+
+func _apply_encounters(list: Array) -> void:
+	enemy_sequence.clear()
+	for id in list:
+		enemy_sequence.append(id)
+
+func _on_enemy_died() -> void:
+	await get_tree().create_timer(END_PAUSE_SECONDS).timeout
+	var enemy := DB.enemies[next_enemy_id]
+	hero_moves_learnt.append(enemy.skill_ids.pick_random())
+	current_index += 1
+	if current_index >= enemy_sequence.size():
+		# Run cleared. No dedicated win scene yet — return to menu.
+		print("[GameManager] Run complete!")
+		go_to_main_menu()
+		return
+	next_enemy_id = enemy_sequence[current_index]
+	get_tree().change_scene_to_file.call_deferred(SKILL_EQUIP_SCENE)
+
 func _on_player_died() -> void:
+	await get_tree().create_timer(END_PAUSE_SECONDS).timeout
 	get_tree().change_scene_to_file.call_deferred(LOSE_SCENE)

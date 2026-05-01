@@ -29,7 +29,7 @@ func _run() -> void:
 
 		await get_tree().create_timer(TURN_TIME_DELAY).timeout
 
-		var e_skill: Skill = enemy_turn()
+		var e_skill: Skill = await enemy_turn()
 		if e_skill != null:
 			_cast_enemy(e_skill)
 			if _check_deaths():
@@ -48,7 +48,7 @@ func player_turn() -> void:
 	EventBus.turn_started.emit(turn)
 
 func enemy_turn() -> Skill:
-	return enemy.next_move()
+	return await enemy.next_move(player, turn)
 
 func _cast_player(skill: Skill) -> void:
 	_cast(player, enemy, skill)
@@ -62,7 +62,7 @@ func _cast(source: Entity, target: Entity, skill: Skill) -> void:
 
 	for se in skill.effects:
 		var recipient : Entity = source if se.target == Skill.Target.SELF else target
-		var eff := se.effect.duplicate()
+		var eff : Effect = se.effect.duplicate()
 
 		eff.source = source
 		var before := recipient.get_stat(eff.affected_stat).effective_value

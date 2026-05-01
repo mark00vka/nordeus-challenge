@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://od1hessk8i2l" path="res://scenes/tooltip.tscn" id="3_ka5vw"]
 
 [node name="SkillButton" type="TextureButton" unique_id=547312895]
-size_flags_horizontal = 3
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("1_n3pki")
 stretch_mode = 5
 script = ExtResource("2_xafvn")

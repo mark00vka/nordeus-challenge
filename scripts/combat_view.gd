@@ -6,8 +6,8 @@ extends Node2D
 @export var enemy_skills_view : SkillsView
 
 func _ready() -> void:
-	for i in player.starting_skills.size():
-		player_skills_view.set_skill(i, player.starting_skills[i])
+	for i in player.skills.size():
+		player_skills_view.set_skill(i, player.skills[i])
 
 	for i in enemy.skills.size():
 		enemy_skills_view.set_skill(i, enemy.skills[i])

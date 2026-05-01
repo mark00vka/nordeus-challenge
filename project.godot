@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 EventBus="*uid://coxgggabxkkbe"
+ApiConfig="*res://scripts/api_config.gd"
+ApiClient="*res://scripts/api_client.gd"
 GameManager="*res://scripts/game_manager.gd"
 CombatLog="*res://scripts/combat_log.gd"
 
