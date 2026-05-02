@@ -29,7 +29,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BorderRect" type="ColorRect" parent="." unique_id=1374608423]
-z_index = -1
+show_behind_parent = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.140625
@@ -41,7 +41,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="BackgroundRect" type="ColorRect" parent="." unique_id=1964773345]
-z_index = -1
+show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

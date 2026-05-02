@@ -38,6 +38,9 @@ func _run() -> void:
 		_tick(hero)
 		_tick(enemy)
 
+		if _check_deaths():
+			break
+
 		EventBus.stats_changed.emit()
 		EventBus.turn_ended.emit(turn, hero, enemy)
 
