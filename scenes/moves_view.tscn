@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b2qkyacqpwma1"]
 
-[ext_resource type="Script" uid="uid://b1mhiyx24b4v1" path="res://scripts/skills_view.gd" id="1_1k5cu"]
-[ext_resource type="PackedScene" uid="uid://cdwjpk7avfaen" path="res://scenes/skill_button.tscn" id="2_1k5cu"]
+[ext_resource type="Script" uid="uid://b1mhiyx24b4v1" path="res://scripts/moves_view.gd" id="1_1k5cu"]
+[ext_resource type="PackedScene" uid="uid://cdwjpk7avfaen" path="res://scenes/move_button.tscn" id="2_1k5cu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1k5cu"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -15,7 +15,7 @@ expand_margin_top = 4.0
 expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
-[node name="SkillsView" type="Control" unique_id=1829960037]
+[node name="MovesView" type="Control" unique_id=1829960037]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -47,16 +47,16 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 24
 
-[node name="SkillButton" parent="HBoxContainer" unique_id=547312895 instance=ExtResource("2_1k5cu")]
+[node name="MoveButton" parent="HBoxContainer" unique_id=547312895 instance=ExtResource("2_1k5cu")]
 layout_mode = 2
 
-[node name="SkillButton2" parent="HBoxContainer" unique_id=1123232976 instance=ExtResource("2_1k5cu")]
+[node name="MoveButton2" parent="HBoxContainer" unique_id=1123232976 instance=ExtResource("2_1k5cu")]
 layout_mode = 2
 
-[node name="SkillButton3" parent="HBoxContainer" unique_id=1898344890 instance=ExtResource("2_1k5cu")]
+[node name="MoveButton3" parent="HBoxContainer" unique_id=1898344890 instance=ExtResource("2_1k5cu")]
 layout_mode = 2
 
-[node name="SkillButton4" parent="HBoxContainer" unique_id=137373959 instance=ExtResource("2_1k5cu")]
+[node name="MoveButton4" parent="HBoxContainer" unique_id=137373959 instance=ExtResource("2_1k5cu")]
 layout_mode = 2
 
 [node name="Selection" type="Panel" parent="." unique_id=1484465946]

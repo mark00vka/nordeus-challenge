@@ -12,7 +12,7 @@ func _ready() -> void:
 	bbcode_enabled = true
 	text = ""
 	visible_characters = 0
-	EventBus.skill_cast.connect(_on_skill_cast)
+	EventBus.move_cast.connect(_on_move_cast)
 	EventBus.effect_resolved.connect(_on_effect_resolved)
 	EventBus.effect_expired.connect(_on_effect_expired)
 	EventBus.entity_died.connect(_on_entity_died)
@@ -51,8 +51,8 @@ func _flush_pending() -> void:
 	_enqueue("\n".join(_pending_lines))
 	_pending_lines.clear()
 
-func _on_skill_cast(_turn: int, skill: Skill, source: Entity, target: Entity) -> void:
-	_append_pending(LogFormatter.skill_cast_screen(skill, source, target))
+func _on_move_cast(_turn: int, move: Move, source: Entity, target: Entity) -> void:
+	_append_pending(LogFormatter.move_cast_screen(move, source, target))
 
 func _on_effect_resolved(_turn: int, eff: Effect, source: Entity, recipient: Entity, before: int) -> void:
 	_append_pending(LogFormatter.effect_resolved_screen(eff, source, recipient, before))

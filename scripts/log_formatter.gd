@@ -23,29 +23,29 @@ static func _stats(e: Entity) -> String:
 		e.attack.effective_value, e.defense.effective_value, e.magic.effective_value,
 	]
 
-static func _skill_key(skill: Skill) -> String:
-	for key in DB.skills:
-		if DB.skills[key] == skill:
+static func _move_key(move: Move) -> String:
+	for key in DB.moves:
+		if DB.moves[key] == move:
 			return key
 	return "<unknown>"
 
-static func combat_start(player: Entity, enemy: Entity) -> String:
-	return "=== Combat start: Player (%s) vs Enemy (%s) ===" % [_stats(player), _stats(enemy)]
+static func combat_start(hero: Entity, enemy: Entity) -> String:
+	return "=== Combat start: Hero (%s) vs Enemy (%s) ===" % [_stats(hero), _stats(enemy)]
 
-static func turn_end(turn: int, player: Entity, enemy: Entity) -> String:
-	return "[Turn %d end] Player %s · Enemy %s" % [turn, _stats(player), _stats(enemy)]
+static func turn_end(turn: int, hero: Entity, enemy: Entity) -> String:
+	return "[Turn %d end] Hero %s · Enemy %s" % [turn, _stats(hero), _stats(enemy)]
 
-static func skill_cast(turn: int, skill: Skill, source: Entity, target: Entity) -> String:
+static func move_cast(turn: int, move: Move, source: Entity, target: Entity) -> String:
 	var actor := source.name
 	var only_self := true
-	for se in skill.effects:
-		if se.target != Skill.Target.SELF:
+	for se in move.effects:
+		if se.target != Move.Target.SELF:
 			only_self = false
 			break
 	var headline : String = "self" if only_self else target.name
 	if not only_self:
 		headline = _cap(headline)
-	return "[Turn %d] %s used %s on %s" % [turn, _cap(actor), _skill_key(skill), headline]
+	return "[Turn %d] %s used %s on %s" % [turn, _cap(actor), _move_key(move), headline]
 
 static func effect_resolved(turn: int, eff: Effect, source: Entity, recipient: Entity, before: int) -> String:
 	var actor := source.name
@@ -82,17 +82,17 @@ static func entity_died(turn: int, entity: Entity) -> String:
 	return "[Turn %d] *** %s died ***" % [turn, _cap(entity.name)]
 
 
-# --- on-screen variants (no [Turn N], inline icon for skills) ---
+# --- on-screen variants (no [Turn N], inline icon for moves) ---
 
 static func _icon_bb(tex: Texture2D) -> String:
 	if tex == null or tex.resource_path.is_empty():
 		return ""
 	return "[img]%s[/img]" % [tex.resource_path]
 
-static func skill_cast_screen(skill: Skill, source: Entity, target: Entity) -> String:
+static func move_cast_screen(move: Move, source: Entity, target: Entity) -> String:
 	var actor := source.name
-	var icon := _icon_bb(skill.icon32)
-	return "%s used %s %s" % [_cap(actor), icon, _skill_key(skill)]
+	var icon := _icon_bb(move.icon32)
+	return "%s used %s %s" % [_cap(actor), icon, _move_key(move)]
 
 static func effect_resolved_screen(eff: Effect, source: Entity, recipient: Entity, before: int) -> String:
 	var actor := source.name

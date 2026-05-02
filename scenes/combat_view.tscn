@@ -3,28 +3,28 @@
 [ext_resource type="Script" uid="uid://ckd4j2eejsbkt" path="res://scripts/combat_view.gd" id="1_tnpne"]
 [ext_resource type="Texture2D" uid="uid://5cc75l2pjtga" path="res://assets/atlas_texture.tres" id="1_u27ui"]
 [ext_resource type="PackedScene" uid="uid://cy6tm55f4atvy" path="res://scenes/stat_view.tscn" id="2_j6rd3"]
-[ext_resource type="Script" uid="uid://d2w1b02cyg8hw" path="res://scripts/player.gd" id="3_3i4nd"]
+[ext_resource type="Script" uid="uid://d2w1b02cyg8hw" path="res://scripts/hero.gd" id="3_qa2i7"]
 [ext_resource type="Texture2D" uid="uid://c2vjkl40lkohe" path="res://assets/32rogues/monsters.png" id="4_3i4nd"]
 [ext_resource type="Script" uid="uid://dm21g762p82pk" path="res://scripts/enemy.gd" id="4_enemy"]
-[ext_resource type="PackedScene" uid="uid://b2qkyacqpwma1" path="res://scenes/skills_view.tscn" id="6_tnpne"]
+[ext_resource type="PackedScene" uid="uid://b2qkyacqpwma1" path="res://scenes/moves_view.tscn" id="7_qa2i7"]
 [ext_resource type="Script" uid="uid://d1bucf5npgcil" path="res://scripts/event_log.gd" id="8_qa2i7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j6rd3"]
 atlas = ExtResource("4_3i4nd")
 region = Rect2(128, 160, 32, 32)
 
-[node name="CombatView" type="Node2D" unique_id=1396633213 node_paths=PackedStringArray("player", "enemy", "player_skills_view", "enemy_skills_view")]
+[node name="CombatView" type="Node2D" unique_id=1396633213 node_paths=PackedStringArray("hero", "enemy", "hero_moves_view", "enemy_moves_view")]
 script = ExtResource("1_tnpne")
-player = NodePath("Player")
+hero = NodePath("Hero")
 enemy = NodePath("Enemy")
-player_skills_view = NodePath("CanvasLayer/SkillsContainer/SkillsView")
-enemy_skills_view = NodePath("CanvasLayer/SkillsContainer/EnemySkillsView")
+hero_moves_view = NodePath("CanvasLayer/MovesContainer/MovesView")
+enemy_moves_view = NodePath("CanvasLayer/MovesContainer/EnemyMovesView")
 
-[node name="Player" type="Sprite2D" parent="." unique_id=2002670731]
+[node name="Hero" type="Sprite2D" parent="." unique_id=2002670731]
 position = Vector2(-72, 0)
 texture = ExtResource("1_u27ui")
 flip_h = true
-script = ExtResource("3_3i4nd")
+script = ExtResource("3_qa2i7")
 
 [node name="Enemy" type="Sprite2D" parent="." unique_id=1799971148]
 position = Vector2(71, 0)
@@ -33,25 +33,25 @@ script = ExtResource("4_enemy")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=792061051]
 
-[node name="StatView" parent="CanvasLayer" unique_id=1991251692 node_paths=PackedStringArray("entity") instance=ExtResource("2_j6rd3")]
-offset_left = 40.0
-offset_top = 32.0
-offset_right = 368.0
-offset_bottom = 96.0
-entity = NodePath("../../Player")
-
-[node name="EnemyStatView" parent="CanvasLayer" unique_id=1234567801 node_paths=PackedStringArray("entity") instance=ExtResource("2_j6rd3")]
-anchors_preset = 1
-anchor_left = 1.0
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=952099108]
+anchors_preset = 10
 anchor_right = 1.0
-offset_left = -368.0
-offset_top = 32.0
-offset_right = -40.0
-offset_bottom = 96.0
-grow_horizontal = 0
-entity = NodePath("../../Enemy")
+offset_top = 48.0
+offset_bottom = 112.0
+grow_horizontal = 2
+size_flags_horizontal = 3
 
-[node name="SkillsContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=407680975]
+[node name="StatView" parent="CanvasLayer/HBoxContainer" unique_id=1991251692 node_paths=PackedStringArray("entity") instance=ExtResource("2_j6rd3")]
+layout_mode = 2
+size_flags_horizontal = 3
+entity = NodePath("../../../Hero")
+
+[node name="EnemyStatView" parent="CanvasLayer/HBoxContainer" unique_id=1234567801 node_paths=PackedStringArray("entity") instance=ExtResource("2_j6rd3")]
+layout_mode = 2
+size_flags_horizontal = 3
+entity = NodePath("../../../Enemy")
+
+[node name="MovesContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=407680975]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -63,10 +63,10 @@ grow_vertical = 0
 theme_override_constants/separation = 400
 alignment = 1
 
-[node name="SkillsView" parent="CanvasLayer/SkillsContainer" unique_id=100076323 instance=ExtResource("6_tnpne")]
+[node name="MovesView" parent="CanvasLayer/MovesContainer" unique_id=1829960037 instance=ExtResource("7_qa2i7")]
 layout_mode = 2
 
-[node name="EnemySkillsView" parent="CanvasLayer/SkillsContainer" unique_id=1234567802 instance=ExtResource("6_tnpne")]
+[node name="EnemyMovesView" parent="CanvasLayer/MovesContainer" unique_id=1509938607 instance=ExtResource("7_qa2i7")]
 visible = false
 layout_mode = 2
 
@@ -83,7 +83,7 @@ grow_vertical = 0
 mouse_filter = 2
 bbcode_enabled = true
 text = "Witch used [img=32x32]res://assets/32x32/fb666.png[/img] Shadow Bolt
-  → Witch dealt 6 damage to Player (HP 12 → 6)"
+  → Witch dealt 6 damage to Hero (HP 12 → 6)"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1

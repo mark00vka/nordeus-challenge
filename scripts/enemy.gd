@@ -1,7 +1,7 @@
 class_name Enemy
 extends Entity
 
-var skills : Array[Skill]
+var moves : Array[Move]
 
 func _ready() -> void:
 	var id := GameManager.next_enemy_id
@@ -12,39 +12,39 @@ func _ready() -> void:
 	init_stats(d.health, d.attack, d.defense, d.magic)
 	name = d.display_name
 
-	skills.clear()
-	for sid in d.skill_ids:
-		skills.append(DB.skills[sid])
+	moves.clear()
+	for mid in d.move_ids:
+		moves.append(DB.moves[mid])
 
 	var atlas := (self as Sprite2D).texture as AtlasTexture
 	atlas.region = d.texture_region
 
-func next_move(player: Player, turn: int) -> Skill:
-	if skills.is_empty():
+func next_move(hero: Hero, turn: int) -> Move:
+	if moves.is_empty():
 		return null
 
-	var state := _build_state(player, turn)
+	var state := _build_state(hero, turn)
 	var move_name : String = await ApiClient.request_enemy_move(state)
-	if move_name != "" and DB.skills.has(move_name):
-		return DB.skills[move_name]
+	if move_name != "" and DB.moves.has(move_name):
+		return DB.moves[move_name]
 
 	push_warning("[Enemy] Falling back to random move (server returned '%s')" % move_name)
-	return skills[randi() % skills.size()]
+	return moves[randi() % moves.size()]
 
-func _build_state(player: Player, turn: int) -> Dictionary:
+func _build_state(hero: Hero, turn: int) -> Dictionary:
 	return {
 		"monster_id": GameManager.next_enemy_id,
 		"turn": turn,
 		"monster": _serialize_self(),
-		"hero": _serialize_entity(player),
+		"hero": _serialize_entity(hero),
 	}
 
 func _serialize_self() -> Dictionary:
-	var moves : Array[String] = []
-	for s in skills:
-		moves.append(s.name)
+	var move_names : Array[String] = []
+	for m in moves:
+		move_names.append(m.name)
 	var d := _serialize_entity(self)
-	d["moveset"] = moves
+	d["moveset"] = move_names
 	return d
 
 static func _serialize_entity(entity: Entity) -> Dictionary:

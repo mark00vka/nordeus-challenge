@@ -1,4 +1,4 @@
-class_name MonsterVisuals
+class_name EnemyVisuals
 
 # Atlas regions in assets/32rogues/monsters.png (cells are 32×32).
 # The server owns gameplay; the client owns sprite coordinates.
@@ -12,5 +12,5 @@ const REGIONS : Dictionary = {
 
 const FALLBACK := Rect2(0, 0, 32, 32)
 
-static func region_for(monster_id: String) -> Rect2:
-	return REGIONS.get(monster_id, FALLBACK)
+static func region_for(enemy_id: String) -> Rect2:
+	return REGIONS.get(enemy_id, FALLBACK)

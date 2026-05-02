@@ -1,17 +1,17 @@
 extends Node2D
 
-@export var player : Player
+@export var hero : Hero
 @export var enemy : Enemy
-@export var player_skills_view : SkillsView
-@export var enemy_skills_view : SkillsView
+@export var hero_moves_view : MovesView
+@export var enemy_moves_view : MovesView
 
 func _ready() -> void:
-	for i in player.skills.size():
-		player_skills_view.set_skill(i, player.skills[i])
+	for i in hero.moves.size():
+		hero_moves_view.set_move(i, hero.moves[i])
 
-	for i in enemy.skills.size():
-		enemy_skills_view.set_skill(i, enemy.skills[i])
-	enemy_skills_view.set_interactive(false)
+	for i in enemy.moves.size():
+		enemy_moves_view.set_move(i, enemy.moves[i])
+	enemy_moves_view.set_interactive(false)
 
-	var sequence := CombatSequence.new(player, enemy)
+	var sequence := CombatSequence.new(hero, enemy)
 	add_child(sequence)

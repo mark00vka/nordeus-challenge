@@ -1,27 +1,27 @@
-class_name SkillButton
+class_name MoveButton
 extends TextureButton
 
 @onready var tooltip: Tooltip = $Tooltip
 
-var skill : Skill :
+var move : Move :
 	set(v):
-		skill = v
-		texture_normal = skill.icon64
+		move = v
+		texture_normal = move.icon64
 		var text = ""
-		for e in skill.effects:
+		for e in move.effects:
 			text += get_description_alt(e)
-			
-		%Label.text = skill.name
+
+		%Label.text = move.name
 		#tooltip_text = text
 		tooltip.set_content(text)
 
-func get_description(e : Skill.SkillEffect) -> String:
-	var target : String = "self" if e.target == Skill.Target.SELF else "enemy"
+func get_description(e : Move.MoveEffect) -> String:
+	var target : String = "self" if e.target == Move.Target.SELF else "enemy"
 	var value = e.effect.base_value
 	var stat = e.effect.affected_stat
 	var line : String
 	var s : String
-	
+
 	match stat:
 		Effect.Stat.HEALTH:
 			if value < 0:
@@ -33,15 +33,15 @@ func get_description(e : Skill.SkillEffect) -> String:
 				Effect.Stat.ATTACK: s = "attack"
 				Effect.Stat.DEFENSE: s = "defense"
 				Effect.Stat.MAGIC: s = "magic"
-				
+
 			if value < 0:
 				line = "Decreases " + target + " " + s + " by " + str(-value) + " \n"
 			else:
 				line = "Increases " + target + " " + s + " by " + str(value) + " \n"
-			
+
 	if e.effect.turns_left > 0:
 		line += "Lasts for %d turns\n" % e.effect.turns_left
-		
+
 	var sc := e.effect.scale
 	match sc:
 		Effect.Stat.ATTACK: s = "attack"
@@ -49,19 +49,19 @@ func get_description(e : Skill.SkillEffect) -> String:
 		Effect.Stat.DEFENSE: s = "defense"
 		Effect.Stat.MAGIC: s = "magic"
 		_: return line
-		
+
 	line += "Scaled by " + s + "\n"
 	if sc == Effect.Stat.ATTACK:
 		line += "Reduced by enemy's defense\n"
 	return line
 
-func get_description_alt(e : Skill.SkillEffect) -> String:
-	var target : String = "self" if e.target == Skill.Target.SELF else "enemy"
+func get_description_alt(e : Move.MoveEffect) -> String:
+	var target : String = "self" if e.target == Move.Target.SELF else "enemy"
 	var value = e.effect.base_value
 	var stat = e.effect.affected_stat
 	var line : String
 	var scale_stat : String
-	
+
 	var sc := e.effect.scale
 	match sc:
 		Effect.Stat.ATTACK: scale_stat = " x attack"
@@ -69,10 +69,10 @@ func get_description_alt(e : Skill.SkillEffect) -> String:
 		Effect.Stat.DEFENSE: scale_stat = " x defense"
 		Effect.Stat.MAGIC: scale_stat = " x magic"
 		_: scale_stat = ""
-	
+
 	if sc == Effect.Stat.ATTACK:
 		scale_stat += " - defense\n"
-		
+
 	match stat:
 		Effect.Stat.HEALTH:
 			if value < 0:
@@ -85,16 +85,16 @@ func get_description_alt(e : Skill.SkillEffect) -> String:
 				Effect.Stat.ATTACK: affected_stat = "attack"
 				Effect.Stat.DEFENSE: affected_stat = "defense"
 				Effect.Stat.MAGIC: affected_stat = "magic"
-				
+
 			if value < 0:
 				line = "Decreases " + target + " " + affected_stat + " by  " + str(-value) + scale_stat + " \n"
 			else:
 				line = "Increases " + target + " " + affected_stat + " by  " + str(value) + scale_stat + " \n"
-	
+
 	if e.effect.turns_left > 0:
 		line += "Lasts for %d turns\n" % e.effect.turns_left
-		
-	
+
+
 	return line
 
 func disable_button(val: bool) -> void:
@@ -102,4 +102,4 @@ func disable_button(val: bool) -> void:
 	$DisabledRect.visible = val
 
 func _on_pressed() -> void:
-	EventBus.player_skill_pressed.emit(skill)
+	EventBus.hero_move_pressed.emit(move)

@@ -1,22 +1,22 @@
 class_name DB
 
-static var skills : Dictionary[String, Skill] = {}
+static var moves : Dictionary[String, Move] = {}
 static var enemies : Dictionary[String, EnemyDef] = {}
 
 static func populate_from_run_config(cfg: Dictionary) -> void:
-	skills.clear()
+	moves.clear()
 	enemies.clear()
 
 	var moves_dict : Dictionary = cfg.get("moves", {})
 	for move_name in moves_dict:
-		skills[move_name] = _build_skill(move_name, moves_dict[move_name])
+		moves[move_name] = _build_move(move_name, moves_dict[move_name])
 
-	var monsters_dict : Dictionary = cfg.get("monsters", {})
-	for monster_id in monsters_dict:
-		enemies[monster_id] = _build_enemy_def(monster_id, monsters_dict[monster_id])
+	var enemies_dict : Dictionary = cfg.get("monsters", {})
+	for enemy_id in enemies_dict:
+		enemies[enemy_id] = _build_enemy_def(enemy_id, enemies_dict[enemy_id])
 
-static func _build_skill(name: String, data: Dictionary) -> Skill:
-	var skill_effects : Array[Skill.SkillEffect] = []
+static func _build_move(name: String, data: Dictionary) -> Move:
+	var move_effects : Array[Move.MoveEffect] = []
 	for ed in data.get("effects", []):
 		var stat := _stat_from_str(ed.get("stat", ""))
 		var value : float = ed.get("value", 0)
@@ -28,22 +28,22 @@ static func _build_skill(name: String, data: Dictionary) -> Skill:
 		if duration > 0:
 			eff.set_temporary(duration)
 		var target := _target_from_str(ed.get("target", "enemy"))
-		skill_effects.append(Skill.SkillEffect.new(eff, target))
-	return Skill.new(name, skill_effects, int(data.get("icon_index", 1)))
+		move_effects.append(Move.MoveEffect.new(eff, target))
+	return Move.new(name, move_effects, int(data.get("icon_index", 1)))
 
-static func _build_enemy_def(monster_id: String, data: Dictionary) -> EnemyDef:
+static func _build_enemy_def(enemy_id: String, data: Dictionary) -> EnemyDef:
 	var s : Dictionary = data.get("stats", {})
-	var moves : Array[String] = []
+	var enemy_moves : Array[String] = []
 	for m in data.get("moves", []):
-		moves.append(m)
+		enemy_moves.append(m)
 	return EnemyDef.new(
-		data.get("display_name", monster_id),
+		data.get("display_name", enemy_id),
 		int(s.get("health", 1)),
 		int(s.get("attack", 0)),
 		int(s.get("defense", 0)),
 		int(s.get("magic", 0)),
-		moves,
-		MonsterVisuals.region_for(monster_id))
+		enemy_moves,
+		EnemyVisuals.region_for(enemy_id))
 
 static func _stat_from_str(s: String) -> Effect.Stat:
 	match s:
@@ -53,11 +53,11 @@ static func _stat_from_str(s: String) -> Effect.Stat:
 		"magic": return Effect.Stat.MAGIC
 	return Effect.Stat.NONE
 
-static func _target_from_str(s: String) -> Skill.Target:
+static func _target_from_str(s: String) -> Move.Target:
 	match s:
-		"self": return Skill.Target.SELF
-		"enemy": return Skill.Target.ENEMY
-	return Skill.Target.ENEMY
+		"self": return Move.Target.SELF
+		"enemy": return Move.Target.ENEMY
+	return Move.Target.ENEMY
 
 static func stat_to_str(stat: Effect.Stat) -> String:
 	match stat:

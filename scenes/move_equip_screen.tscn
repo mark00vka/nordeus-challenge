@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dhdl8pqnxgsgp"]
 
-[ext_resource type="PackedScene" uid="uid://cdwjpk7avfaen" path="res://scenes/skill_button.tscn" id="1_ls0m5"]
-[ext_resource type="Script" uid="uid://c286685bwoxy0" path="res://scripts/skill_equip_screen.gd" id="1_t22pp"]
-[ext_resource type="PackedScene" uid="uid://b2qkyacqpwma1" path="res://scenes/skills_view.tscn" id="2_t22pp"]
+[ext_resource type="PackedScene" uid="uid://cdwjpk7avfaen" path="res://scenes/move_button.tscn" id="1_ls0m5"]
+[ext_resource type="Script" uid="uid://c286685bwoxy0" path="res://scripts/move_equip_screen.gd" id="1_t22pp"]
+[ext_resource type="PackedScene" uid="uid://b2qkyacqpwma1" path="res://scenes/moves_view.tscn" id="2_t22pp"]
+[ext_resource type="PackedScene" uid="uid://gtknbuynj8qg" path="res://scenes/xp_progress_bar.tscn" id="4_kh8oc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t22pp"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -16,7 +17,7 @@ expand_margin_top = 4.0
 expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
-[node name="SkillEquipScreen" type="Control" unique_id=974011168]
+[node name="MoveEquipScreen" type="Control" unique_id=974011168]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,31 +45,31 @@ theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 72
 columns = 6
 
-[node name="SkillButton" parent="VBoxContainer/ItemList" unique_id=547312895 instance=ExtResource("1_ls0m5")]
+[node name="MoveButton" parent="VBoxContainer/ItemList" unique_id=547312895 instance=ExtResource("1_ls0m5")]
 layout_mode = 2
 
-[node name="SkillButton2" parent="VBoxContainer/ItemList" unique_id=374029472 instance=ExtResource("1_ls0m5")]
+[node name="MoveButton2" parent="VBoxContainer/ItemList" unique_id=374029472 instance=ExtResource("1_ls0m5")]
 layout_mode = 2
 
-[node name="SkillButton3" parent="VBoxContainer/ItemList" unique_id=98628256 instance=ExtResource("1_ls0m5")]
+[node name="MoveButton3" parent="VBoxContainer/ItemList" unique_id=98628256 instance=ExtResource("1_ls0m5")]
 layout_mode = 2
 
-[node name="SkillButton4" parent="VBoxContainer/ItemList" unique_id=2135847844 instance=ExtResource("1_ls0m5")]
+[node name="MoveButton4" parent="VBoxContainer/ItemList" unique_id=2135847844 instance=ExtResource("1_ls0m5")]
 layout_mode = 2
 
-[node name="SkillButton5" parent="VBoxContainer/ItemList" unique_id=2059418337 instance=ExtResource("1_ls0m5")]
+[node name="MoveButton5" parent="VBoxContainer/ItemList" unique_id=2059418337 instance=ExtResource("1_ls0m5")]
 layout_mode = 2
 
-[node name="SkillButton6" parent="VBoxContainer/ItemList" unique_id=493382138 instance=ExtResource("1_ls0m5")]
+[node name="MoveButton6" parent="VBoxContainer/ItemList" unique_id=493382138 instance=ExtResource("1_ls0m5")]
 layout_mode = 2
 
-[node name="SkillButton7" parent="VBoxContainer/ItemList" unique_id=919611640 instance=ExtResource("1_ls0m5")]
+[node name="MoveButton7" parent="VBoxContainer/ItemList" unique_id=919611640 instance=ExtResource("1_ls0m5")]
 layout_mode = 2
 
-[node name="SkillButton8" parent="VBoxContainer/ItemList" unique_id=841152447 instance=ExtResource("1_ls0m5")]
+[node name="MoveButton8" parent="VBoxContainer/ItemList" unique_id=841152447 instance=ExtResource("1_ls0m5")]
 layout_mode = 2
 
-[node name="SkillsView" parent="VBoxContainer" unique_id=100076323 instance=ExtResource("2_t22pp")]
+[node name="MovesView" parent="VBoxContainer" unique_id=100076323 instance=ExtResource("2_t22pp")]
 layout_mode = 2
 
 [node name="NextCombatButton" type="Button" parent="." unique_id=644070255]
@@ -102,5 +103,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_t22pp")
+
+[node name="XPProgressBar" parent="." unique_id=262585684 instance=ExtResource("4_kh8oc")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.17
+anchor_top = 0.6666667
+anchor_right = 0.45
+anchor_bottom = 0.6666667
+offset_right = 304.0
+offset_bottom = 32.0
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="NextCombatButton" to="." method="_on_next_combat_button_pressed"]

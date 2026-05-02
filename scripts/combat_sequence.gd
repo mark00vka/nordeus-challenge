@@ -3,65 +3,65 @@ extends Node
 
 const TURN_TIME_DELAY := 4
 
-var player : Player
+var hero : Hero
 var enemy : Enemy
 var combat_over : bool = false
 var turn : int = 0
 
-func _init(p: Player, e: Enemy) -> void:
-	player = p
+func _init(h: Hero, e: Enemy) -> void:
+	hero = h
 	enemy = e
 
 func _ready() -> void:
-	player.reset_for_combat()
+	hero.reset_for_combat()
 	enemy.reset_for_combat()
-	EventBus.combat_started.emit(player, enemy)
+	EventBus.combat_started.emit(hero, enemy)
 	EventBus.stats_changed.emit()
 	_run()
 
 func _run() -> void:
 	while not combat_over:
-		player_turn()
-		var p_skill: Skill = await EventBus.player_skill_pressed
-		_cast_player(p_skill)
+		hero_turn()
+		var h_move: Move = await EventBus.hero_move_pressed
+		_cast_hero(h_move)
 		if _check_deaths():
 			break
 
 		await get_tree().create_timer(TURN_TIME_DELAY).timeout
 
-		var e_skill: Skill = await enemy_turn()
-		if e_skill != null:
-			_cast_enemy(e_skill)
+		var e_move: Move = await enemy_turn()
+		if e_move != null:
+			_cast_enemy(e_move)
 			if _check_deaths():
 				break
 
-		_tick(player)
+		_tick(hero)
 		_tick(enemy)
 
 		EventBus.stats_changed.emit()
-		EventBus.turn_ended.emit(turn, player, enemy)
+		EventBus.turn_ended.emit(turn, hero, enemy)
 
 		#await get_tree().create_timer(TURN_TIME_DELAY).timeout
 
-func player_turn() -> void:
+func hero_turn() -> void:
 	turn += 1
 	EventBus.turn_started.emit(turn)
 
-func enemy_turn() -> Skill:
-	return await enemy.next_move(player, turn)
+func enemy_turn() -> Move:
+	return await enemy.next_move(hero, turn)
 
-func _cast_player(skill: Skill) -> void:
-	_cast(player, enemy, skill)
+func _cast_hero(move: Move) -> void:
+	_cast(hero, enemy, move)
 
-func _cast_enemy(skill: Skill) -> void:
-	_cast(enemy, player, skill)
+func _cast_enemy(move: Move) -> void:
+	_cast(enemy, hero, move)
 
-func _cast(source: Entity, target: Entity, skill: Skill) -> void:
-	EventBus.skill_used.emit(skill)
-	EventBus.skill_cast.emit(turn, skill, source, target)
+func _cast(source: Entity, target: Entity, move: Move) -> void:
+	EventBus.move_used.emit(move)
+	EventBus.move_cast.emit(turn, move, source, target)
 
-	for se in skill.effects:
-		var recipient : Entity = source if se.target == Skill.Target.SELF else target
+	for se in move.effects:
+		var recipient : Entity = source if se.target == Move.Target.SELF else target
 		var eff : Effect = se.effect.duplicate()
 
 		eff.source = source
@@ -79,11 +79,11 @@ func _tick(entity: Entity) -> void:
 	entity.tick_effects()
 
 func _check_deaths() -> bool:
-	if player.health.effective_value <= 0:
+	if hero.health.effective_value <= 0:
 		combat_over = true
-		EventBus.entity_died.emit(turn, player)
+		EventBus.entity_died.emit(turn, hero)
 		EventBus.stats_changed.emit()
-		EventBus.player_died.emit()
+		EventBus.hero_died.emit()
 		return true
 
 	if enemy.health.effective_value <= 0:

@@ -6,7 +6,7 @@ var health : int
 var attack : int
 var defense : int
 var magic : int
-var skill_ids : Array[String]
+var move_ids : Array[String]
 var texture_region : Rect2
 
 func _init(_display_name: String, h: int, a: int, d: int, m: int,
@@ -16,5 +16,5 @@ func _init(_display_name: String, h: int, a: int, d: int, m: int,
 	attack = a
 	defense = d
 	magic = m
-	skill_ids = ids
+	move_ids = ids
 	texture_region = region

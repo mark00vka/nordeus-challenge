@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://i66tm0ppwy8y"]
+
+[ext_resource type="Script" uid="uid://b8nab8j8cqde0" path="res://scripts/level_up_screen.gd" id="1_16lk3"]
+[ext_resource type="PackedScene" uid="uid://cy6tm55f4atvy" path="res://scenes/stat_view.tscn" id="1_tujht"]
+[ext_resource type="PackedScene" uid="uid://gtknbuynj8qg" path="res://scenes/xp_progress_bar.tscn" id="2_5l1el"]
+
+[node name="LevelUpScreen" type="CanvasLayer" unique_id=1811573546]
+script = ExtResource("1_16lk3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=627233089]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.68235296)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2146075894]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = -73.0
+offset_right = 208.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="LEVELUP" type="Label" parent="VBoxContainer" unique_id=1301515800]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "LEVEL UP!"
+horizontal_alignment = 1
+
+[node name="XPProgressBar" parent="VBoxContainer" unique_id=262585684 instance=ExtResource("2_5l1el")]
+layout_mode = 2
+
+[node name="HeroLevel" type="Label" parent="VBoxContainer" unique_id=1566196736]
+layout_mode = 2
+text = "Level: 4"
+horizontal_alignment = 1
+
+[node name="StatView" parent="VBoxContainer" unique_id=817108636 instance=ExtResource("1_tujht")]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=1305437121]
+layout_mode = 2
+text = "Continue"
+
+[connection signal="pressed" from="VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
