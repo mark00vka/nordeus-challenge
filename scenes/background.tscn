@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ch35mjlv8w36y"]
+
+[ext_resource type="Texture2D" uid="uid://w6v2a5hxg8cy" path="res://assets/Deep Forest.png" id="1_bkp1e"]
+
+[node name="Background" type="CanvasLayer" unique_id=52665869]
+layer = -2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1172316513]
+modulate = Color(0.43, 0.43, 0.43, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bkp1e")
+expand_mode = 3

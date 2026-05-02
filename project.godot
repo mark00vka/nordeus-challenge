@@ -22,6 +22,7 @@ ApiConfig="*res://scripts/api_config.gd"
 ApiClient="*res://scripts/api_client.gd"
 GameManager="*res://scripts/game_manager.gd"
 CombatLog="*res://scripts/combat_log.gd"
+Background="*uid://ch35mjlv8w36y"
 
 [display]
 
