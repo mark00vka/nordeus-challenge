@@ -19,6 +19,13 @@ func _ready() -> void:
 	var atlas := (self as Sprite2D).texture as AtlasTexture
 	atlas.region = d.texture_region
 
+func init_stats(h: int, a: int, d: int, m: int) -> void:
+	h += int(1.5 ** (GameManager.hero_level - 1))
+	a += int(1.5 ** (GameManager.hero_level - 1))
+	d += int(1.5 ** (GameManager.hero_level - 1))
+	m += int(1.5 ** (GameManager.hero_level - 1))
+	super.init_stats(h, a, d, m)
+
 func next_move(hero: Hero, turn: int) -> Move:
 	if moves.is_empty():
 		return null

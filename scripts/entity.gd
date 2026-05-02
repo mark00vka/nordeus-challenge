@@ -2,8 +2,6 @@
 class_name Entity
 extends Sprite2D
 
-const XP_FOR_LEVEL = [0, 0,]
-
 var health : Health
 var attack : Attack
 var defense : Defense
@@ -17,10 +15,12 @@ func init_stats(h: int, a: int, d: int, m: int) -> void:
 	attack = Attack.new()
 	defense = Defense.new()
 	magic = Magic.new()
+	
 	health.base_value = h
 	attack.base_value = a
 	defense.base_value = d
 	magic.base_value = m
+	
 	reset_for_combat()
 
 func reset_for_combat() -> void:
