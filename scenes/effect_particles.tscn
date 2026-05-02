@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://q160c5wxgeia"]
+
+[ext_resource type="Texture2D" uid="uid://qkoj8k8l8yja" path="res://assets/16x16/fa618.png" id="1_528xq"]
+
+[sub_resource type="Curve" id="Curve_swhmq"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12351531, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="FrontParticles" type="CPUParticles2D" unique_id=841053579]
+emitting = false
+amount = 4
+texture = ExtResource("1_528xq")
+lifetime = 1.2
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(12, 12)
+direction = Vector2(0, 1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+damping_min = 8.0
+damping_max = 8.0
+scale_amount_curve = SubResource("Curve_swhmq")
+color = Color(1, 1, 1, 0.76862746)

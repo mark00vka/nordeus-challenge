@@ -9,6 +9,8 @@ const MAGIC_DOWN = preload("uid://qkoj8k8l8yja")
 const HEALTH_DOWN = preload("uid://dkofa0208w65g")
 const DEFENSE_DOWN = preload("uid://bmxxuudo5n87i")
 
+const EFFECT_PARTICLES = preload("uid://q160c5wxgeia")
+
 @export var hero : Hero
 @export var enemy : Enemy
 @export var hero_moves_view : MovesView
@@ -26,11 +28,19 @@ func _ready() -> void:
 func _on_effect_applied(effect: Effect) -> void:
 	var e : Entity = effect.target
 	
-	var front_particles: CPUParticles2D = e.get_node("FrontParticles")
-	var back_particles: CPUParticles2D = e.get_node("BackParticles")
+	var front_particles: CPUParticles2D = EFFECT_PARTICLES.instantiate()
+	var back_particles: CPUParticles2D = EFFECT_PARTICLES.instantiate()
+	add_child(front_particles)
+	add_child(back_particles)
+	
+	front_particles.global_position = e.global_position
+	back_particles.global_position = e.global_position
+	back_particles.show_behind_parent = true
+	
+	front_particles.finished.connect(front_particles.queue_free)
+	back_particles.finished.connect(back_particles.queue_free)
 	
 	if effect.effective_value == 0: return
-	
 	var up = effect.effective_value > 0
 	
 	if effect.affected_stat == Effect.Stat.HEALTH: 
