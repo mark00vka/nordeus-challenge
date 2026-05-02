@@ -1,15 +1,6 @@
 class_name StatPanel
 extends TextureRect
 
-const ATTACK_UP = preload("uid://cok61nq7e8d7a")
-const MAGIC_UP = preload("uid://mfhtcytcknmq")
-const HEALTH_UP = preload("uid://it533c10pqqk")
-const DEFENSE_UP = preload("uid://cvbj5ogrs5jr3")
-const ATTACK_DOWN = preload("uid://b40nf32fm2im7")
-const MAGIC_DOWN = preload("uid://qkoj8k8l8yja")
-const HEALTH_DOWN = preload("uid://dkofa0208w65g")
-const DEFENSE_DOWN = preload("uid://bmxxuudo5n87i")
-
 @onready var blink_rect: ColorRect = $BlinkRect
 @onready var label: Label = $Label
 

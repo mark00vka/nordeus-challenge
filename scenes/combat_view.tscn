@@ -13,12 +13,11 @@
 atlas = ExtResource("4_3i4nd")
 region = Rect2(128, 160, 32, 32)
 
-[node name="CombatView" type="Node2D" unique_id=1396633213 node_paths=PackedStringArray("hero", "enemy", "hero_moves_view", "enemy_moves_view")]
+[node name="CombatView" type="Node2D" unique_id=1396633213 node_paths=PackedStringArray("hero", "enemy", "hero_moves_view")]
 script = ExtResource("1_tnpne")
 hero = NodePath("Hero")
 enemy = NodePath("Enemy")
 hero_moves_view = NodePath("CanvasLayer/MovesContainer/MovesView")
-enemy_moves_view = NodePath("CanvasLayer/MovesContainer/EnemyMovesView")
 
 [node name="Hero" type="Sprite2D" parent="." unique_id=2002670731]
 position = Vector2(-72, 0)
@@ -64,10 +63,6 @@ theme_override_constants/separation = 400
 alignment = 1
 
 [node name="MovesView" parent="CanvasLayer/MovesContainer" unique_id=1829960037 instance=ExtResource("7_qa2i7")]
-layout_mode = 2
-
-[node name="EnemyMovesView" parent="CanvasLayer/MovesContainer" unique_id=1509938607 instance=ExtResource("7_qa2i7")]
-visible = false
 layout_mode = 2
 
 [node name="EventLog" type="RichTextLabel" parent="CanvasLayer" unique_id=1417415871]

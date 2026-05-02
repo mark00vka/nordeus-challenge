@@ -15,8 +15,8 @@ var next_enemy_id : String = ""
 var enemy_levels : Dictionary[String, int] = {}
 
 var hero_stats : Dictionary = { "health": 12, "attack": 5, "defense": 5, "magic": 5 }
-var hero_moves_learnt : Array[String] = ["Slash", "Shield Up", "Battle Cry", "Second Wind"]
-var hero_moves_equipped : Array[String] = hero_moves_learnt
+var hero_moves_learned : Array[String] = ["Slash", "Shield Up", "Battle Cry", "Second Wind"]
+var hero_moves_equipped : Array[String] = hero_moves_learned
 
 var hero_xp : int = 0:
 	set(value):
@@ -84,10 +84,10 @@ func _apply_hero_defaults(hero_cfg: Dictionary) -> void:
 	if hero_cfg.has("stats"):
 		hero_stats = hero_cfg["stats"].duplicate()
 	if hero_cfg.has("starting_moves"):
-		hero_moves_learnt.clear()
+		hero_moves_learned.clear()
 		for m in hero_cfg["starting_moves"]:
-			hero_moves_learnt.append(m)
-		hero_moves_equipped = hero_moves_learnt.duplicate_deep()
+			hero_moves_learned.append(m)
+		hero_moves_equipped = hero_moves_learned.duplicate_deep()
 
 func _apply_encounters(list: Array) -> void:
 	enemy_sequence.clear()
@@ -98,9 +98,8 @@ func _on_enemy_died() -> void:
 	await get_tree().create_timer(END_PAUSE_SECONDS).timeout
 	enemy_levels[next_enemy_id] = enemy_level(next_enemy_id) + 1
 	_hero_gain_xp()
-	print(hero_xp)
 	var enemy := DB.enemies[next_enemy_id]
-	hero_moves_learnt.append(enemy.move_ids.pick_random())
+	hero_moves_learned.append(enemy.move_ids.pick_random())
 	current_index += 1
 	if current_index >= enemy_sequence.size():
 		# Run cleared. No dedicated win scene yet — return to menu.
@@ -118,7 +117,6 @@ func _on_hero_died() -> void:
 	get_tree().change_scene_to_file.call_deferred(COMBAT_SELECTION_SCENE)
 
 func _on_hero_level_up() -> void:
-	print("LEVELUP")
 	get_tree().root.add_child(load(LEVEL_UP_SCENE).instantiate())
 
 	hero_stats["health"] += 2

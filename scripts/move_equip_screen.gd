@@ -18,7 +18,7 @@ func _place_moves() -> void:
 		child.queue_free()
 
 	var ind := 0
-	for move_name in GameManager.hero_moves_learnt:
+	for move_name in GameManager.hero_moves_learned:
 		var mb : MoveButton = MOVE_BUTTON.instantiate()
 		item_list.add_child(mb)
 
