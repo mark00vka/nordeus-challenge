@@ -37,6 +37,9 @@ func _place_moves() -> void:
 func _on_next_combat_button_pressed() -> void:
 	GameManager.go_to_next_combat()
 
+func _on_back_button_pressed() -> void:
+	GameManager.go_to_combat_selection()
+
 func _on_move_selected(index: int) -> void:
 	var move : Move = item_list.get_child(index).move
 	GameManager.hero_moves_equipped[moves_view.selected] = move.name

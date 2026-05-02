@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bryghwhj817ui"]
+
+[ext_resource type="Texture2D" uid="uid://c2vjkl40lkohe" path="res://assets/32rogues/monsters.png" id="1_0vaip"]
+[ext_resource type="Script" uid="uid://dqtm4qmcxx4qv" path="res://scripts/combat_button.gd" id="3_cb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_default"]
+atlas = ExtResource("1_0vaip")
+region = Rect2(128, 160, 32, 32)
+
+[node name="CombatButton" type="TextureButton" unique_id=1354081621]
+offset_right = 64.0
+offset_bottom = 64.0
+texture_normal = SubResource("AtlasTexture_default")
+stretch_mode = 5
+script = ExtResource("3_cb")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=176777625]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.140625
+anchor_top = -0.140625
+anchor_right = 1.140625
+anchor_bottom = 1.140625
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=46134433]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.5, 0.4505, 0.365, 1)
+
+[node name="DisabledRect" type="ColorRect" parent="." unique_id=482727603]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 0.6392157)
+
+[node name="Label" type="Label" parent="." unique_id=567280606]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 8.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LevelLabel" type="Label" parent="." unique_id=812345671]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -60.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

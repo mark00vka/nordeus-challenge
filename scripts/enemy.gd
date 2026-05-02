@@ -20,10 +20,11 @@ func _ready() -> void:
 	atlas.region = d.texture_region
 
 func init_stats(h: int, a: int, d: int, m: int) -> void:
-	h += int(1.5 ** (GameManager.hero_level - 1))
-	a += int(1.5 ** (GameManager.hero_level - 1))
-	d += int(1.5 ** (GameManager.hero_level - 1))
-	m += int(1.5 ** (GameManager.hero_level - 1))
+	var lvl := GameManager.enemy_level(GameManager.next_enemy_id)
+	h += 2 * (lvl - 1)
+	a += 1 * (lvl - 1)
+	d += 1 * (lvl - 1)
+	m += 1 * (lvl - 1)
 	super.init_stats(h, a, d, m)
 
 func next_move(hero: Hero, turn: int) -> Move:

@@ -52,6 +52,14 @@ static func add_stat_icons(string: String) -> String:
 		string = bold(string, s)
 		string = italic(string, s)
 		string = string.replace(s,  "[img]res://assets/32x32/" + s + ".png[/img]" + s + " ")
+		
+	for s in ["ATK", "DEF", "MAG"]:
+		string = bold(string, s)
+		string = italic(string, s)
+		
+	string = string.replace("ATK",  "[img]res://assets/32x32/attack.png[/img]ATK ")
+	string = string.replace("DEF",  "[img]res://assets/32x32/defense.png[/img]DEF ")
+	string = string.replace("MAG",  "[img]res://assets/32x32/magic.png[/img]MAG ")
 	return string
 
 static func bold(string: String, what: String) -> String:

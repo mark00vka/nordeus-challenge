@@ -3,6 +3,7 @@ extends Node
 signal hero_died
 signal enemy_died
 signal hero_move_pressed(move: Move)
+signal enemy_selected(enemy_id: String)
 signal stats_changed
 
 signal effect_applied(effect: Effect)

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://kydj7g5yb204"]
+
+[ext_resource type="Script" uid="uid://7tlbeog6me4h" path="res://scripts/combat_selection_view.gd" id="1_csv"]
+[ext_resource type="Texture2D" uid="uid://5cc75l2pjtga" path="res://assets/atlas_texture.tres" id="2_hero"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sel"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[node name="CombatSelectionView" type="Control" unique_id=1414728728]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_csv")
+
+[node name="Hero" type="Sprite2D" parent="." unique_id=385513690]
+position = Vector2(400, 380)
+scale = Vector2(2, 2)
+texture = ExtResource("2_hero")
+flip_h = true
+
+[node name="Buttons" type="Control" parent="." unique_id=134790614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Selection" type="Panel" parent="." unique_id=1271337369]
+visible = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sel")
