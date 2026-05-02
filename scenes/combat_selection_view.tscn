@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7tlbeog6me4h" path="res://scripts/combat_selection_view.gd" id="1_csv"]
 [ext_resource type="Texture2D" uid="uid://5cc75l2pjtga" path="res://assets/atlas_texture.tres" id="2_hero"]
+[ext_resource type="PackedScene" uid="uid://gtknbuynj8qg" path="res://scenes/xp_progress_bar.tscn" id="3_le2vu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sel"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -47,3 +48,17 @@ offset_right = 64.0
 offset_bottom = 64.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sel")
+
+[node name="XPProgressBar" parent="." unique_id=262585684 instance=ExtResource("3_le2vu")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -136.0
+offset_right = 140.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 0

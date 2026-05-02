@@ -5,13 +5,14 @@ const LOSE_SCENE   := "res://scenes/lose_view.tscn"
 const MENU_SCENE   := "res://scenes/main_menu.tscn"
 const MOVE_EQUIP_SCENE    := "res://scenes/move_equip_screen.tscn"
 const LEVEL_UP_SCENE      := "res://scenes/level_up_screen.tscn"
+const NEW_MOVE_SCENE      := "res://scenes/new_move_view.tscn"
 const COMBAT_SELECTION_SCENE      := "res://scenes/combat_selection_view.tscn"
 
 const END_PAUSE_SECONDS := 4.0
 
 var enemy_sequence : Array[String] = []
 var current_index : int = 0
-var next_enemy_id : String = ""
+var current_enemy_id : String = ""
 var enemy_levels : Dictionary[String, int] = {}
 
 var hero_stats : Dictionary = { "health": 12, "attack": 5, "defense": 5, "magic": 5 }
@@ -37,7 +38,6 @@ func _ready() -> void:
 	EventBus.enemy_selected.connect(_on_enemy_selected)
 
 func start_run() -> void:
-	current_index = 0
 	enemy_levels.clear()
 	run_loaded = false
 	var cfg := await ApiClient.fetch_run()
@@ -49,12 +49,12 @@ func start_run() -> void:
 	DB.populate_from_run_config(cfg)
 	_apply_hero_defaults(cfg.get("hero", {}))
 	_apply_encounters(cfg.get("encounters", []))
+	
 	if enemy_sequence.is_empty():
 		push_error("[GameManager] /run returned no encounters")
 		go_to_main_menu()
 		return
 
-	next_enemy_id = enemy_sequence[0]
 	run_loaded = true
 	get_tree().change_scene_to_file.call_deferred(COMBAT_SELECTION_SCENE)
 
@@ -71,8 +71,10 @@ func _on_enemy_selected(enemy_id: String) -> void:
 	if not DB.enemies.has(enemy_id):
 		push_error("[GameManager] enemy_selected: unknown id '%s'" % enemy_id)
 		return
-	next_enemy_id = enemy_id
-	get_tree().change_scene_to_file.call_deferred(MOVE_EQUIP_SCENE)
+	current_enemy_id = enemy_id
+	if hero_moves_equipped < hero_moves_learned:
+		get_tree().change_scene_to_file.call_deferred(MOVE_EQUIP_SCENE)
+	else: go_to_next_combat()
 
 func go_to_next_combat() -> void:
 	get_tree().change_scene_to_file.call_deferred(COMBAT_SCENE)
@@ -96,17 +98,10 @@ func _apply_encounters(list: Array) -> void:
 
 func _on_enemy_died() -> void:
 	await get_tree().create_timer(END_PAUSE_SECONDS).timeout
-	enemy_levels[next_enemy_id] = enemy_level(next_enemy_id) + 1
+	enemy_levels[current_enemy_id] = enemy_level(current_enemy_id) + 1
 	_hero_gain_xp()
-	var enemy := DB.enemies[next_enemy_id]
-	hero_moves_learned.append(enemy.move_ids.pick_random())
-	current_index += 1
-	if current_index >= enemy_sequence.size():
-		# Run cleared. No dedicated win scene yet — return to menu.
-		print("[GameManager] Run complete!")
-		go_to_main_menu()
-		return
-	next_enemy_id = enemy_sequence[current_index]
+	_on_hero_move_learned()
+	
 	get_tree().change_scene_to_file.call_deferred(COMBAT_SELECTION_SCENE)
 
 func _hero_gain_xp() -> void:
@@ -125,3 +120,21 @@ func _on_hero_level_up() -> void:
 	hero_stats["magic"] += 1
 
 	EventBus.stats_changed.emit()
+
+func _on_hero_move_learned() -> void:
+	var enemy := DB.enemies[current_enemy_id]
+	var moves_to_learn : Array
+	
+	for move in enemy.move_ids:
+		if not hero_moves_learned.has(move):
+			moves_to_learn.append(move)
+	if moves_to_learn.size() == 0: return
+	
+	var move_learned = moves_to_learn.pick_random()
+	hero_moves_learned.append(move_learned)
+	
+	var new_move_view = load(NEW_MOVE_SCENE).instantiate()
+	get_tree().root.add_child(new_move_view)
+	new_move_view.set_move(DB.moves[move_learned])
+	
+	await EventBus.continue_on_new_move

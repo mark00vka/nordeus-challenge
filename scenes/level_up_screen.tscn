@@ -38,6 +38,7 @@ horizontal_alignment = 1
 
 [node name="XPProgressBar" parent="VBoxContainer" unique_id=262585684 instance=ExtResource("2_5l1el")]
 layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="HeroLevel" type="Label" parent="VBoxContainer" unique_id=1566196736]
 layout_mode = 2

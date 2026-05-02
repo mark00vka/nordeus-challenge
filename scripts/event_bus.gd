@@ -18,3 +18,4 @@ signal effect_expired(turn: int, effect: Effect, owner: Entity)
 signal entity_died(turn: int, entity: Entity)
 
 signal continue_on_levelup
+signal continue_on_new_move

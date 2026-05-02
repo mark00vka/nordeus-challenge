@@ -4,9 +4,7 @@ extends Entity
 var moves : Array[Move]
 
 func _ready() -> void:
-	var id := GameManager.next_enemy_id
-	assert(not id.is_empty() and DB.enemies.has(id),
-		"Enemy._ready: GameManager.next_enemy_id missing or unknown")
+	var id := GameManager.current_enemy_id
 
 	var d := DB.enemies[id]
 	init_stats(d.health, d.attack, d.defense, d.magic)
@@ -20,7 +18,7 @@ func _ready() -> void:
 	atlas.region = d.texture_region
 
 func init_stats(h: int, a: int, d: int, m: int) -> void:
-	var lvl := GameManager.enemy_level(GameManager.next_enemy_id)
+	var lvl := GameManager.enemy_level(GameManager.current_enemy_id)
 	h += 2 * (lvl - 1)
 	a += 1 * (lvl - 1)
 	d += 1 * (lvl - 1)
@@ -41,7 +39,7 @@ func next_move(hero: Hero, turn: int) -> Move:
 
 func _build_state(hero: Hero, turn: int) -> Dictionary:
 	return {
-		"monster_id": GameManager.next_enemy_id,
+		"monster_id": GameManager.current_enemy_id,
 		"turn": turn,
 		"monster": _serialize_self(),
 		"hero": _serialize_entity(hero),

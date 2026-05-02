@@ -31,7 +31,7 @@ width = 256
 height = 20
 
 [node name="XPProgressBar" type="TextureProgressBar" unique_id=262585684]
-custom_minimum_size = Vector2(0, 24)
+custom_minimum_size = Vector2(280, 24)
 value = 70.0
 nine_patch_stretch = true
 stretch_margin_left = 20
