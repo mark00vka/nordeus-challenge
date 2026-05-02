@@ -20,7 +20,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var total := get_total_character_count()
 	if visible_characters < total:
-		visible_characters += 1
+		visible_characters += 3
 		if visible_characters >= total:
 			_hold_left = MESSAGE_HOLD_TIME
 		return

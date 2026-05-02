@@ -1,7 +1,7 @@
 class_name CombatSequence
 extends Node
 
-const TURN_TIME_DELAY := 4
+const TURN_TIME_DELAY := 2
 
 var hero : Hero
 var enemy : Enemy

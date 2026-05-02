@@ -93,6 +93,13 @@ static func move_cast_screen(move: Move, source: Entity, target: Entity) -> Stri
 	var actor := source.name
 	var icon := _icon_bb(move.icon32)
 	return "%s used %s %s" % [_cap(actor), icon, _move_key(move)]
+	
+static func move_cast_history_log(move: Move, source: Entity, target: Entity) -> String:
+	var actor := source.name
+	var icon := _icon_bb(move.icon32)
+	if source is Enemy:
+		return "[color=r]%s : %s %s[/color]" % [_cap(actor), icon, _move_key(move)]
+	return "%s : %s %s" % [_cap(actor), icon, _move_key(move)]
 
 static func effect_resolved_screen(eff: Effect, source: Entity, recipient: Entity, before: int) -> String:
 	var actor := source.name

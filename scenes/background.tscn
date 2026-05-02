@@ -1,16 +1,31 @@
 [gd_scene format=3 uid="uid://ch35mjlv8w36y"]
 
-[ext_resource type="Texture2D" uid="uid://w6v2a5hxg8cy" path="res://assets/Deep Forest.png" id="1_bkp1e"]
+[ext_resource type="Shader" uid="uid://b36vnfaalk4mq" path="res://shaders/background.gdshader" id="1_y0upk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jougr"]
+shader = ExtResource("1_y0upk")
+shader_parameter/polar_coordinates = false
+shader_parameter/polar_center = Vector2(0.5, 0.5)
+shader_parameter/polar_zoom = 1.0
+shader_parameter/polar_repeat = 1.0
+shader_parameter/spin_rotation = 0.0
+shader_parameter/spin_speed = 2.51
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/colour_1 = Color(0, 0, 0, 1)
+shader_parameter/colour_2 = Color(0.26666665, 1, 0, 1)
+shader_parameter/colour_3 = Color(0, 0.24583337, 0.59, 1)
+shader_parameter/contrast = 0.555
+shader_parameter/spin_amount = 0.36
+shader_parameter/pixel_filter = 400.0
 
 [node name="Background" type="CanvasLayer" unique_id=52665869]
 layer = -2
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1172316513]
+[node name="TextureRect" type="ColorRect" parent="." unique_id=1867225845]
 modulate = Color(0.43, 0.43, 0.43, 1)
+material = SubResource("ShaderMaterial_jougr")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_bkp1e")
-expand_mode = 3
