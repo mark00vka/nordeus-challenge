@@ -98,14 +98,15 @@ func _apply_encounters(list: Array) -> void:
 
 func _on_enemy_died() -> void:
 	await get_tree().create_timer(END_PAUSE_SECONDS).timeout
-	enemy_levels[current_enemy_id] = enemy_level(current_enemy_id) + 1
 	_hero_gain_xp()
+	enemy_levels[current_enemy_id] = enemy_level(current_enemy_id) + 1
 	_on_hero_move_learned()
-	
+
 	get_tree().change_scene_to_file.call_deferred(COMBAT_SELECTION_SCENE)
 
 func _hero_gain_xp() -> void:
-	hero_xp += int(randi_range(80, 110) * 1.8 ** (hero_level-1))
+	var enemy_lvl := enemy_level(current_enemy_id)
+	hero_xp += int(randi_range(80, 110) * 1.8 ** (enemy_lvl - 1))
 
 func _on_hero_died() -> void:
 	await get_tree().create_timer(END_PAUSE_SECONDS).timeout
