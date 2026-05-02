@@ -58,7 +58,9 @@ func _on_effect_resolved(_turn: int, eff: Effect, source: Entity, recipient: Ent
 	_append_pending(LogFormatter.effect_resolved_screen(eff, source, recipient, before))
 
 func _on_effect_expired(_turn: int, eff: Effect, owner: Entity) -> void:
+	_flush_pending()
 	_enqueue(LogFormatter.effect_expired_screen(eff, owner))
 
 func _on_entity_died(_turn: int, entity: Entity) -> void:
+	_flush_pending()
 	_enqueue(LogFormatter.entity_died_screen(entity))

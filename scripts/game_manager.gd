@@ -72,9 +72,7 @@ func _on_enemy_selected(enemy_id: String) -> void:
 		push_error("[GameManager] enemy_selected: unknown id '%s'" % enemy_id)
 		return
 	current_enemy_id = enemy_id
-	if hero_moves_equipped < hero_moves_learned:
-		get_tree().change_scene_to_file.call_deferred(MOVE_EQUIP_SCENE)
-	else: go_to_next_combat()
+	get_tree().change_scene_to_file.call_deferred(MOVE_EQUIP_SCENE)
 
 func go_to_next_combat() -> void:
 	get_tree().change_scene_to_file.call_deferred(COMBAT_SCENE)
@@ -114,13 +112,6 @@ func _on_hero_died() -> void:
 
 func _on_hero_level_up() -> void:
 	get_tree().root.add_child(load(LEVEL_UP_SCENE).instantiate())
-
-	hero_stats["health"] += 2
-	hero_stats["attack"] += 1
-	hero_stats["defense"] += 1
-	hero_stats["magic"] += 1
-
-	EventBus.stats_changed.emit()
 
 func _on_hero_move_learned() -> void:
 	var enemy := DB.enemies[current_enemy_id]

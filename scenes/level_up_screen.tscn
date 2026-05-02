@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://b8nab8j8cqde0" path="res://scripts/level_up_screen.gd" id="1_16lk3"]
 [ext_resource type="PackedScene" uid="uid://cy6tm55f4atvy" path="res://scenes/stat_view.tscn" id="1_tujht"]
 [ext_resource type="PackedScene" uid="uid://gtknbuynj8qg" path="res://scenes/xp_progress_bar.tscn" id="2_5l1el"]
+[ext_resource type="Texture2D" uid="uid://h2pxfcokla0s" path="res://assets/32x32/HP.png" id="4_ro60h"]
+[ext_resource type="Texture2D" uid="uid://dvhhgbqxujbqt" path="res://assets/32x32/attack.png" id="5_aohmo"]
+[ext_resource type="Texture2D" uid="uid://dsgbhhqd6e2jk" path="res://assets/32x32/defense.png" id="6_qeego"]
+[ext_resource type="Texture2D" uid="uid://cudgf8obqsgrp" path="res://assets/32x32/magic.png" id="7_xa40w"]
 
 [node name="LevelUpScreen" type="CanvasLayer" unique_id=1811573546]
 script = ExtResource("1_16lk3")
@@ -49,8 +53,43 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 4
 
+[node name="PointsLabel" type="Label" parent="VBoxContainer" unique_id=1487664979]
+layout_mode = 2
+text = "Points remaining: 2"
+horizontal_alignment = 1
+
+[node name="StatButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=1075475075]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="HealthButton" type="Button" parent="VBoxContainer/StatButtons" unique_id=506047218]
+layout_mode = 2
+text = "+HP"
+icon = ExtResource("4_ro60h")
+icon_alignment = 2
+
+[node name="AttackButton" type="Button" parent="VBoxContainer/StatButtons" unique_id=1630737297]
+layout_mode = 2
+text = "+ATK"
+icon = ExtResource("5_aohmo")
+icon_alignment = 2
+
+[node name="DefenseButton" type="Button" parent="VBoxContainer/StatButtons" unique_id=487102259]
+layout_mode = 2
+text = "+DEF"
+icon = ExtResource("6_qeego")
+icon_alignment = 2
+
+[node name="MagicButton" type="Button" parent="VBoxContainer/StatButtons" unique_id=1014399633]
+layout_mode = 2
+text = "+MAG"
+icon = ExtResource("7_xa40w")
+icon_alignment = 2
+
 [node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=1305437121]
 layout_mode = 2
+disabled = true
 text = "Continue"
 
 [connection signal="pressed" from="VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]

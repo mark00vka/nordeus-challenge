@@ -21,7 +21,7 @@
   },
   "Dragon": {
 	"display_name": "Dragon",
-	"stats": { "health": 20, "attack": 6, "defense": 6, "magic": 6 },
+	"stats": { "health": 20, "attack": 6, "defense": 6, "magic": 4 },
 	"moves": ["Flame Breath", "Claw Swipe", "Intimidate", "Dragon Scales"]
   }
 }

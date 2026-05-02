@@ -118,7 +118,8 @@
   "Frenzy": {
 	"icon_index": 1080,
 	"effects": [
-	  { "stat": "attack", "value": 3, "target": "self", "duration": 2 }
+	  { "stat": "attack", "value": 3, "target": "self", "duration": 2 },
+	  { "stat": "health", "value": -1, "target": "self", "duration": -1, "special": "burn" }
 	]
   },
   "Headbutt": {
