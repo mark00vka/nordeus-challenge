@@ -67,6 +67,7 @@ alignment = 1
 
 [node name="MovesView" parent="CanvasLayer/MovesContainer" unique_id=1829960037 instance=ExtResource("7_qa2i7")]
 layout_mode = 2
+disableable = true
 
 [node name="EventLog" type="RichTextLabel" parent="CanvasLayer" unique_id=1417415871]
 custom_minimum_size = Vector2(0, 140)
@@ -89,6 +90,7 @@ vertical_alignment = 2
 script = ExtResource("8_qa2i7")
 
 [node name="MoveHistory" type="RichTextLabel" parent="CanvasLayer" unique_id=1772830070]
+modulate = Color(1, 1, 1, 0.52156866)
 custom_minimum_size = Vector2(0, 140)
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -97,11 +99,9 @@ offset_top = 214.0
 offset_right = 222.0
 offset_bottom = -14.0
 grow_vertical = 2
-mouse_filter = 2
 bbcode_enabled = true
 text = "Witch :[img=32x32]res://assets/32x32/fb666.png[/img] Shadow Bolt"
-fit_content = true
-scroll_active = false
+scroll_following = true
 vertical_alignment = 2
 script = ExtResource("10_swhmq")
 

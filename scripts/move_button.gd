@@ -9,53 +9,14 @@ var move : Move :
 		texture_normal = move.icon64
 		var text = ""
 		for e in move.effects:
-			text += get_description_alt(e)
+			text += get_description(e)
 
 		%Label.text = move.name
 		#tooltip_text = text
 		tooltip.set_content(text)
 
+
 func get_description(e : Move.MoveEffect) -> String:
-	var target : String = "self" if e.target == Move.Target.SELF else "enemy"
-	var value = e.effect.base_value
-	var stat = e.effect.affected_stat
-	var line : String
-	var s : String
-
-	match stat:
-		Effect.Stat.HEALTH:
-			if value < 0:
-				line = "Deals " + str(-value) + " damage to " + target + "\n"
-			else:
-				line = "Heals " + target + " for " + str(value) + " HP\n"
-		_:
-			match stat:
-				Effect.Stat.ATTACK: s = "attack"
-				Effect.Stat.DEFENSE: s = "defense"
-				Effect.Stat.MAGIC: s = "magic"
-
-			if value < 0:
-				line = "Decreases " + target + " " + s + " by " + str(-value) + " \n"
-			else:
-				line = "Increases " + target + " " + s + " by " + str(value) + " \n"
-
-	if e.effect.turns_left > 0:
-		line += "Lasts for %d turns\n" % e.effect.turns_left
-
-	var sc := e.effect.scale
-	match sc:
-		Effect.Stat.ATTACK: s = "attack"
-		Effect.Stat.HEALTH: s = "HP"
-		Effect.Stat.DEFENSE: s = "defense"
-		Effect.Stat.MAGIC: s = "magic"
-		_: return line
-
-	line += "Scaled by " + s + "\n"
-	if sc == Effect.Stat.ATTACK:
-		line += "Reduced by enemy's defense\n"
-	return line
-
-func get_description_alt(e : Move.MoveEffect) -> String:
 	var target : String = "self" if e.target == Move.Target.SELF else "enemy"
 	var value = e.effect.base_value
 	var stat = e.effect.affected_stat
@@ -69,6 +30,10 @@ func get_description_alt(e : Move.MoveEffect) -> String:
 		Effect.Stat.DEFENSE: scale_stat = " x defense"
 		Effect.Stat.MAGIC: scale_stat = " x magic"
 		_: scale_stat = ""
+
+	if e.effect.special != Effect.Special.NONE:
+		var special_name : String = "bleed" if e.effect.special == Effect.Special.BLEED else "burn"
+		return "Inflicts %s on %s\n" % [special_name, target]
 
 	if sc == Effect.Stat.ATTACK:
 		scale_stat += " - defense\n"

@@ -16,6 +16,7 @@ expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
 [node name="Tooltip" type="PanelContainer" unique_id=1246550504]
+visible = false
 top_level = true
 z_index = 50
 anchors_preset = -1

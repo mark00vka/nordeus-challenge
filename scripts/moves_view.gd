@@ -1,20 +1,22 @@
 class_name MovesView
 extends Control
 
+@export var disableable : bool = false
+
 @onready var h_box_container: HBoxContainer = $HBoxContainer
 @onready var selection: Panel = $Selection
 
-var selected : int = -1
+var selected : int = 0
 var interactive : bool = true
 
 func _ready() -> void:
 	for i in h_box_container.get_child_count():
 		var child : MoveButton = h_box_container.get_child(i)
 		child.mouse_entered.connect(set_selected.bind(i))
-		#child.mouse_exited.connect(deselect)
 
 	EventBus.turn_started.connect(_on_turn_started)
-	EventBus.hero_move_pressed.connect(_on_hero_move_pressed)
+	if disableable:
+		EventBus.hero_move_pressed.connect(_on_hero_move_pressed)
 
 
 func _input(event: InputEvent) -> void:
@@ -48,10 +50,6 @@ func set_interactive(val : bool) -> void:
 	for child in h_box_container.get_children():
 		if child is MoveButton:
 			child.disable_button(not val)
-
-func deselect() -> void:
-	selection.hide()
-	selected = -1
 
 func set_selected(index: int) -> void:
 	selection.show()

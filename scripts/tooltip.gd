@@ -1,6 +1,9 @@
 class_name Tooltip
 extends PanelContainer
 
+const BLEED = preload("uid://6r6ij53o8h24") # 677
+const BURN = preload("uid://bbgov3vwut4qg") # 693
+
 var opacity_tween: Tween = null
 
 const OFFSET: Vector2 = Vector2(1,1) * 20
@@ -39,6 +42,7 @@ func tween_opacity(to: float) -> Tween:
 func set_content(text: String) -> void:
 	text = bold_numbers(text)
 	text = add_stat_icons(text)
+	text = add_special_icons(text)
 	content.text = text
 
 static func bold_numbers(string: String) -> String:
@@ -60,6 +64,15 @@ static func add_stat_icons(string: String) -> String:
 	string = string.replace("ATK",  "[img]res://assets/32x32/attack.png[/img]ATK ")
 	string = string.replace("DEF",  "[img]res://assets/32x32/defense.png[/img]DEF ")
 	string = string.replace("MAG",  "[img]res://assets/32x32/magic.png[/img]MAG ")
+	return string
+	
+static func add_special_icons(string: String) -> String:
+	for s in ["burn", "bleed"]:
+		string = bold(string, s)
+		string = italic(string, s)
+		
+	string = string.replace("burn",  "[img]res://assets/32x32/fb693.png[/img]burn ")
+	string = string.replace("bleed",  "[img]res://assets/32x32/fb677.png[/img]bleed ")
 	return string
 
 static func bold(string: String, what: String) -> String:

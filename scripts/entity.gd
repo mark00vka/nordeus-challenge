@@ -44,6 +44,7 @@ func recompute_buffed_stats() -> void:
 func tick_effects() -> void:
 	var remaining : Array[Effect] = []
 	for e in effects:
+		e.tick()
 		if e.turns_left < 0:
 			remaining.append(e)
 			continue

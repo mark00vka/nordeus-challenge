@@ -29,6 +29,12 @@ static func _move_key(move: Move) -> String:
 			return key
 	return "<unknown>"
 
+static func _special_name(s: Effect.Special) -> String:
+	match s:
+		Effect.Special.BLEED: return "bleed"
+		Effect.Special.BURN: return "burn"
+	return ""
+
 static func combat_start(hero: Entity, enemy: Entity) -> String:
 	return "=== Combat start: Hero (%s) vs Enemy (%s) ===" % [_stats(hero), _stats(enemy)]
 
@@ -53,6 +59,11 @@ static func effect_resolved(turn: int, eff: Effect, source: Entity, recipient: E
 	var after := before + eff.effective_value
 	var amount := eff.effective_value
 
+	if eff.special != Effect.Special.NONE:
+		return "[Turn %d]   → %s inflicted %s on %s for %d damage (HP %d → %d)" % [
+			turn, _cap(actor), _special_name(eff.special), _cap(recipient_name),
+			-amount, before, after]
+
 	if eff.affected_stat == Effect.Stat.HEALTH:
 		if amount < 0:
 			return "[Turn %d]   → %s dealt %d damage to %s (HP %d → %d)" % [
@@ -74,6 +85,9 @@ static func effect_resolved(turn: int, eff: Effect, source: Entity, recipient: E
 
 static func effect_expired(turn: int, eff: Effect, owner: Entity) -> String:
 	var owner_name := owner.name
+	if eff.special != Effect.Special.NONE:
+		return "[Turn %d]   → %s is no longer %sing" % [
+			turn, _cap(owner_name), _special_name(eff.special)]
 	var sign : String = "+" if eff.effective_value >= 0 else ""
 	return "[Turn %d]   → %s's %s%d %s wore off" % [
 		turn, _cap(owner_name), sign, eff.effective_value, _stat_name(eff.affected_stat)]
@@ -107,6 +121,11 @@ static func effect_resolved_screen(eff: Effect, source: Entity, recipient: Entit
 	var after := before + eff.effective_value
 	var amount := eff.effective_value
 
+	if eff.special != Effect.Special.NONE:
+		return "  → %s inflicted %s on %s for %d damage (HP %d → %d)" % [
+			_cap(actor), _special_name(eff.special), _cap(recipient_name),
+			-amount, before, after]
+
 	if eff.affected_stat == Effect.Stat.HEALTH:
 		if amount < 0:
 			return "  → %s dealt %d damage to %s (HP %d → %d)" % [
@@ -128,6 +147,9 @@ static func effect_resolved_screen(eff: Effect, source: Entity, recipient: Entit
 
 static func effect_expired_screen(eff: Effect, owner: Entity) -> String:
 	var owner_name := owner.name
+	if eff.special != Effect.Special.NONE:
+		return "  → %s is no longer %sing" % [
+			_cap(owner_name), _special_name(eff.special)]
 	var sign : String = "+" if eff.effective_value >= 0 else ""
 	return "  → %s's %s%d %s wore off" % [
 		_cap(owner_name), sign, eff.effective_value, _stat_name(eff.affected_stat)]

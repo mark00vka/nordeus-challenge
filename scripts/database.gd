@@ -18,17 +18,26 @@ static func populate_from_run_config(cfg: Dictionary) -> void:
 static func _build_move(name: String, data: Dictionary) -> Move:
 	var move_effects : Array[Move.MoveEffect] = []
 	for ed in data.get("effects", []):
+		
 		var stat := _stat_from_str(ed.get("stat", ""))
 		var value : float = ed.get("value", 0)
 		var eff := Effect.new(value, stat)
 		var scale_raw = ed.get("scale")
+		
 		if scale_raw is String and scale_raw != "":
 			eff.set_scale(_stat_from_str(scale_raw))
+			
 		var duration : int = int(ed.get("duration", -1))
 		if duration > 0:
 			eff.set_temporary(duration)
+			
+		var special = ed.get("special") 
+		if special is String and special != "":
+			eff.set_special(_special_from_str(special))
+			
 		var target := _target_from_str(ed.get("target", "enemy"))
 		move_effects.append(Move.MoveEffect.new(eff, target))
+		
 	return Move.new(name, move_effects, int(data.get("icon_index", 1)))
 
 static func _build_enemy_def(enemy_id: String, data: Dictionary) -> EnemyDef:
@@ -52,6 +61,12 @@ static func _stat_from_str(s: String) -> Effect.Stat:
 		"defense": return Effect.Stat.DEFENSE
 		"magic": return Effect.Stat.MAGIC
 	return Effect.Stat.NONE
+	
+static func _special_from_str(s: String) -> Effect.Special:
+	match s:
+		"burn": return Effect.Special.BURN
+		"bleed": return Effect.Special.BLEED
+	return Effect.Special.NONE
 
 static func _target_from_str(s: String) -> Move.Target:
 	match s:
