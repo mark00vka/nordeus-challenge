@@ -5,6 +5,7 @@ const MOVE_BUTTON = preload("uid://cdwjpk7avfaen")
 @onready var moves_view: MovesView = $VBoxContainer/MovesView
 @onready var item_list: GridContainer = $VBoxContainer/ItemList
 @onready var selection: Panel = $Selection
+@onready var next_combat_button: Button = $NextCombatButton
 
 var selected : int = -1
 
@@ -12,6 +13,9 @@ func _ready() -> void:
 	_place_moves()
 	_update_buttons.call_deferred()
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		next_combat_button.pressed.emit()
 
 func _place_moves() -> void:
 	for child in item_list.get_children():

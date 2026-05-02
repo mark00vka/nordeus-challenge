@@ -14,7 +14,7 @@ const STATUS_PANEL = preload("uid://cw8jlofst4wpd")
 func _ready() -> void:
 	EventBus.stats_changed.connect(refresh)
 	EventBus.effect_applied.connect(_on_effect_applied)
-	refresh.call_deferred()
+	refresh()
 	
 	if entity is Enemy:
 		status_container.alignment = BoxContainer.ALIGNMENT_END

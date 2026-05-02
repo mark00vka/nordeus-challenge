@@ -20,13 +20,13 @@
   "Second Wind": {
 	"icon_index": 611,
 	"effects": [
-	  { "stat": "health", "value": 1.5, "scale": "magic", "target": "self", "duration": -1 }
+	  { "stat": "health", "value": 1, "scale": "magic", "target": "self", "duration": -1 }
 	]
   },
   "Shadow Bolt": {
 	"icon_index": 666,
 	"effects": [
-	  { "stat": "health", "value": -1.5, "scale": "magic", "target": "enemy", "duration": -1 }
+	  { "stat": "health", "value": -1, "scale": "magic", "target": "enemy", "duration": -1 }
 	]
   },
   "Drain Life": {
@@ -77,7 +77,7 @@
   "Flame Breath": {
 	"icon_index": 998,
 	"effects": [
-	  { "stat": "health", "value": -2, "scale": "magic", "target": "enemy", "duration": -1 }
+	  { "stat": "health", "value": -1.5, "scale": "magic", "target": "enemy", "duration": -1 }
 	]
   },
   "Claw Swipe": {
@@ -120,19 +120,20 @@
   "Headbutt": {
 	"icon_index": 936,
 	"effects": [
-	  { "stat": "health", "value": -2, "scale": "attack", "target": "enemy", "duration": -1 }
+	  { "stat": "health", "value": -2, "scale": "attack", "target": "enemy", "duration": -1 },
+	  { "stat": "health", "value": -1, "scale": "attack", "target": "self", "duration": -1 }
 	]
   },
   "Firebolt": {
 	"icon_index": 1001,
 	"effects": [
-	  { "stat": "health", "value": -1.5, "scale": "magic", "target": "enemy", "duration": -1 }
+	  { "stat": "health", "value": -1, "scale": "magic", "target": "enemy", "duration": -1 }
 	]
   },
   "Arcane Surge": {
 	"icon_index": 875,
 	"effects": [
-	  { "stat": "magic", "value": 3, "scale": null, "target": "self", "duration": 2 }
+	  { "stat": "magic", "value": 2, "scale": null, "target": "self", "duration": 2 }
 	]
   },
   "Mana Drain": {

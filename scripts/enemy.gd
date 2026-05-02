@@ -19,10 +19,11 @@ func _ready() -> void:
 
 func init_stats(h: int, a: int, d: int, m: int) -> void:
 	var lvl := GameManager.enemy_level(GameManager.current_enemy_id)
-	h += 2 * (lvl - 1)
-	a += 1 * (lvl - 1)
-	d += 1 * (lvl - 1)
-	m += 1 * (lvl - 1)
+	var mul = 1.2 ** (lvl - 1)
+	h = int(h * mul)
+	a = int(a * mul)
+	d = int(d * mul)
+	m = int(m * mul)
 	super.init_stats(h, a, d, m)
 
 func next_move(hero: Hero, turn: int) -> Move:
