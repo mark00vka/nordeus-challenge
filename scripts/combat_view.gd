@@ -27,11 +27,19 @@ func _ready() -> void:
 	add_child(sequence)
 
 	EventBus.effect_applied.connect(_on_effect_applied)
+	EventBus.effect_ticked.connect(_on_effect_ticked)
 	EventBus.effect_expired.connect(_on_effect_expired)
 
 
 func _on_effect_applied(effect: Effect) -> void:
 	var e : Entity = effect.target
+
+	if effect.special != Effect.Special.NONE:
+		var tex := _special_texture(effect.special)
+		var dir_y := _special_dir_y(effect.special)
+		_spawn_persistent_particles(effect, e, tex, dir_y)
+		await _play_special_burst(e, tex, dir_y)
+		return
 
 	var front_particles: CPUParticles2D = EFFECT_PARTICLES.instantiate()
 	var back_particles: CPUParticles2D = EFFECT_PARTICLES.instantiate()
@@ -44,31 +52,6 @@ func _on_effect_applied(effect: Effect) -> void:
 
 	front_particles.finished.connect(front_particles.queue_free)
 	back_particles.finished.connect(back_particles.queue_free)
-
-	if effect.special != Effect.Special.NONE:
-		var tex : Texture2D
-		var dir_y : float
-		match effect.special:
-			Effect.Special.BLEED:
-				tex = BLEED
-				dir_y = 1
-			Effect.Special.BURN:
-				tex = BURN
-				dir_y = -1
-		front_particles.texture = tex
-		back_particles.texture = tex
-		front_particles.direction.y = dir_y
-		back_particles.direction.y = dir_y
-		front_particles.restart()
-		back_particles.restart()
-
-		_spawn_persistent_particles(effect, e, tex, dir_y)
-
-		e.self_modulate.r = 3.0
-		_shake_entity(e)
-		await get_tree().create_timer(0.4).timeout
-		e.self_modulate = Color(1, 1, 1)
-		return
 
 	if effect.effective_value == 0: return
 	var up = effect.effective_value > 0
@@ -98,6 +81,53 @@ func _on_effect_applied(effect: Effect) -> void:
 	back_particles.direction.y = -1 if up else 1
 	front_particles.restart()
 	back_particles.restart()
+
+
+func _on_effect_ticked(effect: Effect) -> void:
+	var e : Entity = effect.target
+	var tex := _special_texture(effect.special)
+	var dir_y := _special_dir_y(effect.special)
+	await _play_special_burst(e, tex, dir_y)
+
+
+func _play_special_burst(e: Entity, tex: Texture2D, dir_y: float) -> void:
+	var front_particles: CPUParticles2D = EFFECT_PARTICLES.instantiate()
+	var back_particles: CPUParticles2D = EFFECT_PARTICLES.instantiate()
+	add_child(front_particles)
+	add_child(back_particles)
+
+	front_particles.global_position = e.global_position
+	back_particles.global_position = e.global_position
+	back_particles.show_behind_parent = true
+
+	front_particles.finished.connect(front_particles.queue_free)
+	back_particles.finished.connect(back_particles.queue_free)
+
+	front_particles.texture = tex
+	back_particles.texture = tex
+	front_particles.direction.y = dir_y
+	back_particles.direction.y = dir_y
+	front_particles.restart()
+	back_particles.restart()
+
+	e.self_modulate.r = 3.0
+	_shake_entity(e)
+	await get_tree().create_timer(0.4).timeout
+	e.self_modulate = Color(1, 1, 1)
+
+
+func _special_texture(special: int) -> Texture2D:
+	match special:
+		Effect.Special.BLEED: return BLEED
+		Effect.Special.BURN: return BURN
+	return null
+
+
+func _special_dir_y(special: int) -> float:
+	match special:
+		Effect.Special.BLEED: return 1.0
+		Effect.Special.BURN: return -1.0
+	return 0.0
 
 
 func _spawn_persistent_particles(effect: Effect, e: Entity, tex: Texture2D, dir_y: float) -> void:

@@ -20,8 +20,9 @@ func _init(val: float, stat: Effect.Stat) -> void:
 
 func tick() -> void:
 	match special:
-		Special.BLEED: apply(target)
-		Special.BURN: apply(target)
+		Special.BLEED, Special.BURN:
+			apply(target)
+			EventBus.effect_ticked.emit(self)
 
 func set_scale(s: Effect.Stat) -> Effect:
 	scale = s

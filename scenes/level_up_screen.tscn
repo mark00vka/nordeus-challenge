@@ -88,8 +88,19 @@ icon = ExtResource("7_xa40w")
 icon_alignment = 2
 
 [node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=1305437121]
+custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 disabled = true
 text = "Continue"
+
+[node name="ContinueHint" type="Label" parent="VBoxContainer/ContinueButton" unique_id=1612904337]
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 0
+offset_top = 54.5
+offset_right = 416.0
+offset_bottom = 71.5
+theme_override_font_sizes/font_size = 12
+text = "[Space]"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]

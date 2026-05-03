@@ -66,5 +66,8 @@ func disable_button(val: bool) -> void:
 	disabled = val
 	$DisabledRect.visible = val
 
+func set_slot_hint(num: int) -> void:
+	%SlotLabel.text = "[%d]" % num
+
 func _on_pressed() -> void:
 	EventBus.hero_move_pressed.emit(move)

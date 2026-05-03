@@ -7,6 +7,7 @@ signal enemy_selected(enemy_id: String)
 signal stats_changed
 
 signal effect_applied(effect: Effect)
+signal effect_ticked(effect: Effect)
 signal move_used(move: Move)
 
 signal combat_started(hero: Entity, enemy: Entity)

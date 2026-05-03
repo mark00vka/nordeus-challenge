@@ -42,4 +42,11 @@ layout_mode = 2
 layout_mode = 2
 text = "Continue"
 
+[node name="ContinueHint" type="Label" parent="VBoxContainer" unique_id=1873441208]
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "[Space]"
+horizontal_alignment = 1
+
 [connection signal="pressed" from="VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]

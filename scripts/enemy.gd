@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func init_stats(h: int, a: int, d: int, m: int) -> void:
 	var lvl := GameManager.enemy_level(GameManager.current_enemy_id)
-	var mul = 1.5 ** (lvl - 1)
+	var mul = 1.3 ** (lvl - 1)
 	h = int(h * mul)
 	a = int(a * mul)
 	d = int(d * mul)

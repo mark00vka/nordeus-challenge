@@ -72,8 +72,19 @@ text = "Shadow Bolt"
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="SlotLabel" type="Label" parent="." unique_id=1731208642]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_right = 24.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 10
+
 [node name="Tooltip" parent="." unique_id=1246550504 instance=ExtResource("3_ka5vw")]
-visible = false
 layout_mode = 0
 anchors_preset = 0
 grow_horizontal = 1

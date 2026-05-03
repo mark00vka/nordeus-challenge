@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var defense_button: Button = $VBoxContainer/StatButtons/DefenseButton
 @onready var magic_button: Button = $VBoxContainer/StatButtons/MagicButton
 @onready var continue_button: Button = $VBoxContainer/ContinueButton
+@onready var continue_hint: Label = $VBoxContainer/ContinueHint
 
 var points_remaining : int = 2
 
@@ -35,6 +36,7 @@ func _refresh_points() -> void:
 	defense_button.disabled = spent
 	magic_button.disabled = spent
 	continue_button.disabled = not spent
+	continue_hint.modulate.a = 0.5 if spent else 0.15
 
 func _on_continue_button_pressed() -> void:
 	EventBus.continue_on_levelup.emit()

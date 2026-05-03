@@ -71,7 +71,8 @@ layout_mode = 2
 [node name="MovesView" parent="VBoxContainer" unique_id=100076323 instance=ExtResource("2_t22pp")]
 layout_mode = 2
 
-[node name="NextCombatButton" type="Button" parent="." unique_id=644070255]
+[node name="StartCombatButton" type="Button" parent="." unique_id=644070255]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -85,6 +86,24 @@ offset_bottom = -28.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "Start Combat"
+
+[node name="StartHint" type="Label" parent="StartCombatButton" unique_id=1549693773]
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -73.2742
+offset_top = -23.0
+offset_right = 73.2742
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 14
+text = "[Space]"
+horizontal_alignment = 1
 
 [node name="BackButton" type="Button" parent="." unique_id=644070256]
 layout_mode = 1
@@ -139,5 +158,5 @@ offset_bottom = 431.0
 grow_horizontal = 2
 text = "Equipped moves"
 
-[connection signal="pressed" from="NextCombatButton" to="." method="_on_next_combat_button_pressed"]
+[connection signal="pressed" from="StartCombatButton" to="." method="_on_next_combat_button_pressed"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

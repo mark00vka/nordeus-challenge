@@ -13,6 +13,7 @@ func _ready() -> void:
 	for i in h_box_container.get_child_count():
 		var child : MoveButton = h_box_container.get_child(i)
 		child.mouse_entered.connect(set_selected.bind(i))
+		child.set_slot_hint(i + 1)
 
 	EventBus.turn_started.connect(_on_turn_started)
 	if disableable:
