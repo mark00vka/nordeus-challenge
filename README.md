@@ -1,7 +1,8 @@
-# The server for the game is already hosted on my old laptop.
-# If you want to use your own local server:
+The server for the game is already hosted remotely.
+Just run the release build or go to https://markoovka.itch.io/nordeus-challenge-game for a web version
+## If you want to use your own local server:
 
-## Start local server
+### Start local server
 To start the server run:
 ```bash
 cd server
