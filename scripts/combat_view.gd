@@ -65,6 +65,7 @@ func _on_effect_applied(effect: Effect) -> void:
 		_spawn_persistent_particles(effect, e, tex, dir_y)
 
 		e.self_modulate.r = 3.0
+		_shake_entity(e)
 		await get_tree().create_timer(0.4).timeout
 		e.self_modulate = Color(1, 1, 1)
 		return
@@ -74,7 +75,9 @@ func _on_effect_applied(effect: Effect) -> void:
 
 	if effect.affected_stat == Effect.Stat.HEALTH:
 		if up: e.self_modulate.g = 2.0
-		else: e.self_modulate.r = 3.0
+		else:
+			e.self_modulate.r = 3.0
+			_shake_entity(e)
 
 		await get_tree().create_timer(0.4).timeout
 		e.self_modulate = Color(1, 1, 1)
@@ -111,6 +114,14 @@ func _spawn_persistent_particles(effect: Effect, e: Entity, tex: Texture2D, dir_
 		p.emitting = true
 		p.amount /= 3
 	_persistent_particles[effect] = [pf, pb]
+
+
+func _shake_entity(e: Entity) -> void:
+	var tween := create_tween()
+	for i in 5:
+		var off := Vector2(randf_range(-6.0, 6.0), randf_range(-6.0, 6.0))
+		tween.tween_property(e, "offset", off, 0.04)
+	tween.tween_property(e, "offset", Vector2.ZERO, 0.04)
 
 
 func _on_effect_expired(_turn: int, effect: Effect, _owner: Entity) -> void:

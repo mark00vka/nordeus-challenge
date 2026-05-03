@@ -1,7 +1,7 @@
 extends Node
 
 const DEFAULT_BASE_URL := "https://nordeus.artguessr.org"
-const OVERRIDE_PATH := "user://api_override.cfg"
+const OVERRIDE_PATH := "http://127.0.0.1:8765"
 
 var base_url : String = DEFAULT_BASE_URL
 

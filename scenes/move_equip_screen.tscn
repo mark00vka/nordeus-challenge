@@ -78,13 +78,13 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -147.0
-offset_top = -59.0
+offset_left = -194.5484
+offset_top = -72.0
 offset_right = -37.0
 offset_bottom = -28.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "Next Combat"
+text = "Start Combat"
 
 [node name="BackButton" type="Button" parent="." unique_id=644070256]
 layout_mode = 1
@@ -92,8 +92,8 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 37.0
-offset_top = -59.0
-offset_right = 147.0
+offset_top = -72.0
+offset_right = 193.12903
 offset_bottom = -28.0
 grow_vertical = 0
 text = "Back"
@@ -114,6 +114,30 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_t22pp")
+
+[node name="LearnedMoves" type="Label" parent="." unique_id=729297864]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -59.5
+offset_top = 16.0
+offset_right = 59.5
+offset_bottom = 39.0
+grow_horizontal = 2
+text = "Learned moves"
+
+[node name="EquippedMoves" type="Label" parent="." unique_id=1231775129]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -59.5
+offset_top = 408.0
+offset_right = 59.5
+offset_bottom = 431.0
+grow_horizontal = 2
+text = "Equipped moves"
 
 [connection signal="pressed" from="NextCombatButton" to="." method="_on_next_combat_button_pressed"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
