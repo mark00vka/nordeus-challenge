@@ -60,36 +60,36 @@ static func effect_resolved(turn: int, eff: Effect, source: Entity, recipient: E
 	var amount := eff.effective_value
 
 	if eff.special != Effect.Special.NONE:
-		return "[Turn %d]   → %s inflicted %s on %s for %d damage (HP %d → %d)" % [
+		return "[Turn %d]   -> %s inflicted %s on %s for %d damage (HP %d -> %d)" % [
 			turn, _cap(actor), _special_name(eff.special), _cap(recipient_name),
 			-amount, before, after]
 
 	if eff.affected_stat == Effect.Stat.HEALTH:
 		if amount < 0:
-			return "[Turn %d]   → %s dealt %d damage to %s (HP %d → %d)" % [
+			return "[Turn %d]   -> %s dealt %d damage to %s (HP %d -> %d)" % [
 				turn, _cap(actor), -amount, _cap(recipient_name), before, after]
 		elif amount > 0:
-			return "[Turn %d]   → %s healed %s for %d (HP %d → %d)" % [
+			return "[Turn %d]   -> %s healed %s for %d (HP %d -> %d)" % [
 				turn, _cap(actor), _tgt(actor, recipient_name), amount, before, after]
 		else:
-			return "[Turn %d]   → %s's effect on %s had no impact" % [
+			return "[Turn %d]   -> %s's effect on %s had no impact" % [
 				turn, _cap(actor), _cap(recipient_name)]
 
 	var stat_label := _stat_name(eff.affected_stat)
 	var sign : String = "+" if amount >= 0 else ""
 	var verb : String = "buffed" if amount >= 0 else "debuffed"
 	var duration : String = "%d turn(s)" % eff.turns_left if eff.turns_left > 0 else "permanently"
-	return "[Turn %d]   → %s %s %s: %s%d %s for %s (%s %d → %d)" % [
+	return "[Turn %d]   -> %s %s %s: %s%d %s for %s (%s %d -> %d)" % [
 		turn, _cap(actor), verb, _tgt(actor, recipient_name),
 		sign, amount, stat_label, duration, stat_label, before, after]
 
 static func effect_expired(turn: int, eff: Effect, owner: Entity) -> String:
 	var owner_name := owner.name
 	if eff.special != Effect.Special.NONE:
-		return "[Turn %d]   → %s is no longer %sing" % [
+		return "[Turn %d]   -> %s is no longer %sing" % [
 			turn, _cap(owner_name), _special_name(eff.special)]
 	var sign : String = "+" if eff.effective_value >= 0 else ""
-	return "[Turn %d]   → %s's %s%d %s wore off" % [
+	return "[Turn %d]   -> %s's %s%d %s wore off" % [
 		turn, _cap(owner_name), sign, eff.effective_value, _stat_name(eff.affected_stat)]
 
 static func entity_died(turn: int, entity: Entity) -> String:
@@ -122,36 +122,36 @@ static func effect_resolved_screen(eff: Effect, source: Entity, recipient: Entit
 	var amount := eff.effective_value
 
 	if eff.special != Effect.Special.NONE:
-		return "  → %s inflicted %s on %s for %d damage (HP %d → %d)" % [
+		return "  -> %s inflicted %s on %s for %d damage (HP %d -> %d)" % [
 			_cap(actor), _special_name(eff.special), _cap(recipient_name),
 			-amount, before, after]
 
 	if eff.affected_stat == Effect.Stat.HEALTH:
 		if amount < 0:
-			return "  → %s dealt %d damage to %s (HP %d → %d)" % [
+			return "  -> %s dealt %d damage to %s (HP %d -> %d)" % [
 				_cap(actor), -amount, _cap(recipient_name), before, after]
 		elif amount > 0:
-			return "  → %s healed %s for %d (HP %d → %d)" % [
+			return "  -> %s healed %s for %d (HP %d -> %d)" % [
 				_cap(actor), _tgt(actor, recipient_name), amount, before, after]
 		else:
-			return "  → %s's effect on %s had no impact" % [
+			return "  -> %s's effect on %s had no impact" % [
 				_cap(actor), _cap(recipient_name)]
 
 	var stat_label := _stat_name(eff.affected_stat)
 	var sign : String = "+" if amount >= 0 else ""
 	var verb : String = "buffed" if amount >= 0 else "debuffed"
 	var duration : String = "%d turn(s)" % eff.turns_left if eff.turns_left > 0 else "permanently"
-	return "  → %s %s %s: %s%d %s for %s (%s %d → %d)" % [
+	return "  -> %s %s %s: %s%d %s for %s (%s %d -> %d)" % [
 		_cap(actor), verb, _tgt(actor, recipient_name),
 		sign, amount, stat_label, duration, stat_label, before, after]
 
 static func effect_expired_screen(eff: Effect, owner: Entity) -> String:
 	var owner_name := owner.name
 	if eff.special != Effect.Special.NONE:
-		return "  → %s is no longer %sing" % [
+		return "  -> %s is no longer %sing" % [
 			_cap(owner_name), _special_name(eff.special)]
 	var sign : String = "+" if eff.effective_value >= 0 else ""
-	return "  → %s's %s%d %s wore off" % [
+	return "  -> %s's %s%d %s wore off" % [
 		_cap(owner_name), sign, eff.effective_value, _stat_name(eff.affected_stat)]
 
 static func entity_died_screen(entity: Entity) -> String:

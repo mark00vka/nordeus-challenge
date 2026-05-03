@@ -82,7 +82,7 @@ grow_vertical = 0
 mouse_filter = 2
 bbcode_enabled = true
 text = "Witch used [img=32x32]res://assets/32x32/fb666.png[/img] Shadow Bolt
-  → Witch dealt 6 damage to Hero (HP 12 → 6)"
+  -> Witch dealt 6 damage to Hero (HP 12 -> 6)"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
