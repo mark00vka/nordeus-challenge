@@ -9,7 +9,7 @@ extends CanvasLayer
 @onready var defense_button: Button = $VBoxContainer/StatButtons/DefenseButton
 @onready var magic_button: Button = $VBoxContainer/StatButtons/MagicButton
 @onready var continue_button: Button = $VBoxContainer/ContinueButton
-@onready var continue_hint: Label = $VBoxContainer/ContinueHint
+@onready var continue_hint: Label = $VBoxContainer/ContinueButton/ContinueHint
 
 var points_remaining : int = 2
 
