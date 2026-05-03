@@ -11,7 +11,7 @@ extends CanvasLayer
 @onready var continue_button: Button = $VBoxContainer/ContinueButton
 @onready var continue_hint: Label = $VBoxContainer/ContinueButton/ContinueHint
 
-var points_remaining : int = 2
+var points_remaining : int = 3
 
 func _ready() -> void:
 	hero_level.text = "Level: %d" % GameManager.hero_level
